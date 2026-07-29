@@ -5,7 +5,7 @@ developer from Amsterdam. Built from scratch in **vanilla JavaScript** (no frame
 with a WebGL background, an interactive terminal, a 3D globe, bilingual content (EN/NL)
 and a deep accessibility panel.
 
-> **Live:** _add your deployed URL here_
+> **Live:** [mitchellscholte.com](https://mitchellscholte.com)
 
 ![CMD Casino case study screenshot](project-images/CMD-casino.png)
 
@@ -14,21 +14,22 @@ and a deep accessibility panel.
 ## ✨ Highlights
 
 - **Cinematic WebGL background** — animated shader canvas with vignette, spotlight,
-  scanlines and film-grain overlays ([cinematic.js](cinematic.js)).
+  scanlines and film-grain overlays ([js/cinematic.js](js/cinematic.js)).
 - **Interactive terminal** — a separate text-adventure page where visitors explore my
   skills, projects and contact info by typing commands (try `help`). Includes a few
-  easter eggs ([terminal.html](terminal.html), [terminal.js](terminal.js)).
-- **3D wireframe globe** — drag-to-spin globe built with Three.js ([globe.js](globe.js)).
+  easter eggs ([terminal.html](terminal.html), [js/terminal.js](js/terminal.js)).
+- **3D wireframe globe** — drag-to-spin globe built with Three.js ([js/globe.js](js/globe.js)).
 - **Project carousel + case studies** — an animated slider on the homepage
-  ([project-carousel.js](project-carousel.js)) linking to full case-study pages
-  ([project-structure.html](project-structure.html)).
+  ([js/project-carousel.js](js/project-carousel.js)) linking to full, bilingual case-study
+  pages ([cmd-casino.html](cmd-casino.html), [hcd.html](hcd.html),
+  [visdeurbel.html](visdeurbel.html)).
 - **Bilingual (EN / NL)** — every string is translated and swaps live without reload
-  ([i18n.js](i18n.js)).
+  ([js/i18n.js](js/i18n.js)).
 - **Accessibility panel** — 11 toggles: reduce motion, high contrast, larger text,
   dyslexia-friendly font, wider spacing, reduced color, stronger focus, and more.
 - **Custom cursor, scroll reveals & parallax** — GSAP + ScrollTrigger driven
-  ([effects.js](effects.js), [script.js](script.js)).
-- **Working contact form** — EmailJS + Google reCAPTCHA ([emailjs-contact.js](emailjs-contact.js)).
+  ([js/effects.js](js/effects.js), [js/script.js](js/script.js)).
+- **Working contact form** — EmailJS + Google reCAPTCHA ([js/emailjs-contact.js](js/emailjs-contact.js)).
 - **Skill radar charts**, animated timeline, certificate viewer and a tools/language marquee.
 
 ---
@@ -50,6 +51,9 @@ No bundler, no framework, no `node_modules` — it runs as plain static files.
 
 ## 📁 Project structure
 
+HTML pages live in the root (required for GitHub Pages URLs); everything else is grouped
+into `css/`, `js/` and `docs/`.
+
 ```
 portfolioV3/
 ├── index.html              # Main single-page site
@@ -57,32 +61,40 @@ portfolioV3/
 ├── blog.html               # Blog (list + single-post via ?slug=)
 ├── cmd-casino.html         # Case-study shell (data-case="cmd-casino")
 ├── hcd.html                # Case-study shell (data-case="hcd")
-├── project-structure.html  # Lightweight case-study template (reads ?id=)
+├── visdeurbel.html         # Case-study shell (data-case="visdeurbel")
+├── sitemap.xml · CNAME · README.md
 │
-├── script.js               # Core UI: nav, theme, skills toggle, radars, mobile menu
-├── effects.js              # Cursor, scroll reveals, parallax, project float images
-├── cinematic.js            # WebGL background + overlays
-├── globe.js                # Three.js 3D globe
-├── project-carousel.js     # Homepage project slider + data
-├── case-study.js           # Bilingual case-study content + renderer (EN/NL)
-├── project-structure.js    # Lightweight case-study content (per-project data)
-├── blog.js                 # Blog posts data + render logic (EN/NL)
-├── terminal.js             # Terminal commands + easter eggs
-├── i18n.js                 # EN / NL translations
-├── emailjs-contact.js      # Contact form handling
+├── css/
+│   ├── styles.css              # Main stylesheet
+│   ├── premium.css             # Polish / premium effects layer
+│   ├── project-carousel.css    # Project slider styles
+│   ├── case-study.css          # Case-study page styling
+│   ├── blog.css                # Blog list + article + homepage teaser
+│   └── terminal.css            # Terminal styles
 │
-├── styles.css              # Main stylesheet
-├── premium.css             # Polish / premium effects layer
-├── project-carousel.css    # Project slider styles
-├── blog.css                # Blog list + article + homepage teaser
-├── case-study.css          # Case-study page styling
-├── styles-project.css      # Lightweight case-study template styles
-├── terminal.css            # Terminal styles
+├── js/
+│   ├── script.js               # Core UI: nav, theme, skills toggle, radars, mobile menu
+│   ├── effects.js              # Cursor, scroll reveals, parallax, project float images
+│   ├── cinematic.js            # WebGL background + overlays
+│   ├── globe.js                # Three.js 3D globe
+│   ├── project-carousel.js     # Homepage project slider + data
+│   ├── case-study.js           # Bilingual case-study content + renderer (EN/NL)
+│   ├── blog.js                 # Blog posts data + render logic (EN/NL)
+│   ├── terminal.js             # Terminal commands + easter eggs
+│   ├── i18n.js                 # EN / NL translations
+│   └── emailjs-contact.js      # Contact form handling
+│
+├── docs/                   # Process write-ups behind the case studies
+│   ├── CMD-CASINO-README.md
+│   ├── HCD-README.md
+│   └── Visdeurbel-README.md
 │
 ├── img/                    # Logos, tool/language icons, CV PDF
 ├── project-images/         # Project carousel thumbnails
-└── img-projects/           # Per-project case-study screenshots
-    └── cmd-casino/         # CMD Casino case-study images
+├── img-projects/           # Per-project case-study screenshots
+│   ├── cmd-casino/
+│   └── hcd/
+└── Certificates/           # Certificate images
 ```
 
 ---
@@ -110,33 +122,30 @@ Then open <http://localhost:5500>.
 
 The contact form uses EmailJS and reCAPTCHA. To make it send from your own account,
 replace the public keys in [index.html](index.html) (`emailjs.init(...)` and the
-`data-sitekey`) and the service/template IDs in [emailjs-contact.js](emailjs-contact.js).
+`data-sitekey`) and the service/template IDs in [js/emailjs-contact.js](js/emailjs-contact.js).
 
 ---
 
 ## ➕ Adding a project case study
 
-There are two routes:
+Case studies are **bilingual (EN/NL)** and data-driven:
 
-- **Full case study (recommended for flagship projects).** These are **bilingual
-  (EN/NL)** and data-driven. Add an entry to the `CASE_STUDIES` object in
-  [case-study.js](case-study.js) keyed by an id, with `en`/`nl` content and a list of
-  typed sections (`prose`, `cards`, `tech`, `highlights`, `compare`, `research`,
-  `timeline`, `checklist`, `cta`). Code snippets are arrays of lines (rendered safely
-  via `textContent`). Then create a thin shell page (copy [hcd.html](hcd.html)) whose
-  `<main id="cs-root" data-case="<id>">` selects the content, put screenshots under
-  `img-projects/<id>/`, and point the project's `url` in
-  [project-carousel.js](project-carousel.js) at the page. Styled by
-  [case-study.css](case-study.css). Live examples: [cmd-casino.html](cmd-casino.html),
-  [hcd.html](hcd.html).
-- **Lightweight case study.** Add an entry to the `projects` array in
-  [project-structure.js](project-structure.js) (unique `id`, `title`, `keywords`,
-  `details`, `image`, `attention`, `description`) and link to it with
-  `project-structure.html?id=<your-id>`.
+1. Add an entry to the `CASE_STUDIES` object in [js/case-study.js](js/case-study.js),
+   keyed by an id, with `en`/`nl` content and a list of typed sections (`prose`, `cards`,
+   `tech`, `highlights`, `compare`, `research`, `timeline`, `checklist`, `cta`). Code
+   snippets are arrays of lines (rendered safely via `textContent`).
+2. Create a thin shell page (copy [hcd.html](hcd.html)) whose
+   `<main id="cs-root" data-case="<id>">` selects the content.
+3. Put screenshots under `img-projects/<id>/` and point the project's `url` in
+   [js/project-carousel.js](js/project-carousel.js) at the new page.
+
+Styling comes from [css/case-study.css](css/case-study.css). Live examples:
+[cmd-casino.html](cmd-casino.html), [hcd.html](hcd.html), [visdeurbel.html](visdeurbel.html).
+The longer process write-ups behind each case study live in [docs/](docs/).
 
 ## ✍️ Adding a blog post
 
-Edit the `POSTS` array at the top of [blog.js](blog.js). Each post has a unique
+Edit the `POSTS` array at the top of [js/blog.js](js/blog.js). Each post has a unique
 `slug`, a `date`, `tags`, an optional `cover` image, and bilingual `title` / `excerpt`
 / `body` (`{ en, nl }`). Posts render automatically; open one at
 `blog.html?slug=<slug>`.
@@ -155,7 +164,7 @@ Edit the `POSTS` array at the top of [blog.js](blog.js). Each post has a unique
 
 ## 📬 Contact
 
-- **Portfolio:** _add your deployed URL_
+- **Portfolio:** [mitchellscholte.com](https://mitchellscholte.com)
 - **GitHub:** [@MitchellKevin](https://github.com/MitchellKevin)
 - **LinkedIn:** [Mitchell Scholte](https://www.linkedin.com/in/mitchell-scholte-a10652238/)
 - **Email:** mitchell.scholte04@gmail.com

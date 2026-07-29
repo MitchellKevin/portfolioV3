@@ -30,13 +30,6 @@ const debounce = (func, wait, immediate) => {
 window.PROJECT_SLIDES = window.PROJECT_SLIDES || [];
 const SLIDES = window.PROJECT_SLIDES;
 SLIDES.push(...[
-  // {
-  //   name: "FitBot",
-  //   description: "Android app that controls a NAO humanoid robot to guide elderly users through exercises and provide companionship. Built with Java, XML, and MQTT for real-time communication.",
-  //   url: "project-structure.html?id=fitbot",
-  //   color: "#f5f2eb",
-  //   image: "project-images/nao.png"
-  // },
   {
     name: "Mitchopoly",
     name_nl: "Mitchopoly",
