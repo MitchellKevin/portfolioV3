@@ -10,9 +10,8 @@ import { draw, photo } from "./textures.js";
 
 const FOV = 17;
 
-// What has to stay in view. Phones zoom in on the middle of the desk.
-const WIDE = new THREE.Box3(new THREE.Vector3(-2.38, -0.13, -1), new THREE.Vector3(2.38, 2.17, 0.83));
-const NARROW = new THREE.Box3(new THREE.Vector3(-1.52, 0.02, -0.95), new THREE.Vector3(1.46, 2.12, 0.5));
+// What has to stay in view
+const VIEW = new THREE.Box3(new THREE.Vector3(-2.38, -0.13, -1), new THREE.Vector3(2.38, 2.17, 0.83));
 
 function dropShadow() {
   const map = draw(512, 256, (c) => {
@@ -107,7 +106,7 @@ export async function createScene({ canvas, hero, stage, dive, out, frame, stage
   const lens = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)); // height in view at 1 metre
   const focus = new THREE.Vector3(0, 0.95, -0.3), aim = new THREE.Vector3(), corner = new THREE.Vector3();
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-  let distance = 10, width = 1, height = 1, box3 = WIDE, offset = { x: 0, y: 0 };
+  let distance = 10, width = 1, height = 1, offset = { x: 0, y: 0 };
 
   function placeCamera(target, yaw, pitch, d) {
     camera.position.set(
@@ -122,7 +121,7 @@ export async function createScene({ canvas, hero, stage, dive, out, frame, stage
   function extent() {
     const e = { x0: 9, x1: -9, y0: 9, y1: -9 };
     for (let i = 0; i < 8; i++) {
-      corner.set(i & 1 ? box3.max.x : box3.min.x, i & 2 ? box3.max.y : box3.min.y, i & 4 ? box3.max.z : box3.min.z);
+      corner.set(i & 1 ? VIEW.max.x : VIEW.min.x, i & 2 ? VIEW.max.y : VIEW.min.y, i & 4 ? VIEW.max.z : VIEW.min.z);
       // The front corners only exist at floor level
       if (i & 2 && i & 4) continue;
       corner.project(camera);
@@ -137,7 +136,6 @@ export async function createScene({ canvas, hero, stage, dive, out, frame, stage
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     const box = stage.getBoundingClientRect(), own = hero.getBoundingClientRect();
-    box3 = box.width / box.height > 1.25 ? WIDE : NARROW;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -187,14 +185,16 @@ export async function createScene({ canvas, hero, stage, dive, out, frame, stage
     renderer.render(scene, camera);
   }
 
-  // The view starts as the whole window and shrinks into `frame`, like a photo
+  // The view starts as the whole window and shrinks into `frame`, like a photo.
+  // On a phone the text comes below the photo, so there it has to be ready sooner.
+  const isPhone = window.matchMedia("(max-width: 700px)");
   const portrait = new THREE.Vector3(-0.47, 0.93, 0.13);
   function drawFrame(q) {
     const from = out.firstElementChild.getBoundingClientRect(), to = frame.getBoundingClientRect();
-    const k = smooth(0.12, 0.72, q);
+    const k = isPhone.matches ? smooth(0.05, 0.3, q) : smooth(0.12, 0.72, q);
     const x = mix(0, to.left, k), y = mix(from.top, to.top, k), w = mix(width, to.width, k), h = mix(from.height, to.height, k);
     const aspect = w / h, near = closeUp(aspect), far = Math.max(1.5, 1.2 / aspect) / lens;
-    const d = Math.exp(mix(Math.log(near), Math.log(far), smooth(0.04, 0.8, q)));
+    const d = Math.exp(mix(Math.log(near), Math.log(far), smooth(0.04, isPhone.matches ? 0.5 : 0.8, q)));
     const m = (d - near) / (far - near);
     aim.lerpVectors(glassCentre, portrait, m);
     camera.clearViewOffset();
@@ -319,7 +319,7 @@ export async function createScene({ canvas, hero, stage, dive, out, frame, stage
     blank = !showRoom && !showFrame && !shown.length;
 
     if (showRoom || showFrame) {
-      mitchell.userData.turn(showFrame ? clamp((q - 0.3) / 0.45) : 0, 0.1);
+      mitchell.userData.turn(showFrame ? clamp((q - (isPhone.matches ? 0.1 : 0.3)) / 0.45) : 0, 0.1);
       inRoom.forEach((o) => o.userData.tick?.(time, still ? 1 : dt));
     }
     for (const id of ids) if (showRoom || showFrame || shown.some(([view]) => view.id === id)) projects[id].userData.tick(time, dt);

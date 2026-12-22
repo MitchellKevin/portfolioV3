@@ -321,13 +321,13 @@ a { color: inherit; }
   top: 0;
   z-index: 2;
   display: grid;
-  grid-template-columns: 5fr 7fr;
+  grid-template: minmax(0, 1fr) / 5fr 7fr;
   gap: clamp(1.5rem, 4vw, 6rem);
   height: 100svh;
   padding: var(--gutter);
   overflow: clip;
 }
-.out__frame { min-height: 0; background: center / cover no-repeat; }
+.out__frame { align-self: end; min-height: 0; max-height: 100%; aspect-ratio: 0.62; background: center / cover no-repeat; } /* never taller than the room */
 .out__text { align-self: end; }
 .out__text h2 {
   margin: 0 0 3vw -0.05em;
@@ -432,7 +432,8 @@ a { color: inherit; }
   .name__mask:first-child { grid-column: 1 / -1; }
   .name__mask:last-child { font-size: 0.8em; justify-self: end; }
   .face { width: 1.15em; }
-  .intro { margin-top: 1.5rem; }
+  .intro { margin-top: 1.5rem; font-size: 10.4vw; line-height: 1; }
+  .stage { margin-inline: calc(var(--gutter) * -0.6); } /* the room may come close to the edges */
   .shelf ul { flex-direction: column; }
 
   .listing a { flex-direction: column; gap: 0.5rem; padding-block: 1.1rem; }
@@ -447,7 +448,9 @@ a { color: inherit; }
   .window { box-shadow: 0.4rem 0.4rem 0 rgb(0 0 0 / 0.35); }
   .window:nth-child(n) { width: 100%; }
 
-  .out__view { grid-template: 1fr auto / 1fr; }
+  .out { height: 220svh; }
+  .out__view { grid-template: minmax(0, 1fr) auto / 1fr; }
+  .out__frame { align-self: stretch; aspect-ratio: auto; }
   .out__text h2 { margin-bottom: 0.4em; font-size: 10.6vw; }
 
   .firms__pair { display: block; }

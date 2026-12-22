@@ -65,14 +65,18 @@ export function setupScroll({ still }) {
     .set({}, {}, 1);
 
   // And back out
-  gsap.timeline(along(".out"))
-    .to(".out__cover", { autoAlpha: 0, duration: 0.1 }, 0.01)
-    .from(".out__text .mask > span", { yPercent: 105, duration: 0.16, stagger: 0.05, ease: "power3.out" }, 0.6)
-    .from(".out__text > p", { y: 40, autoAlpha: 0, duration: 0.12, stagger: 0.05, ease: "power2.out" }, 0.72)
-    .set({}, {}, 1);
+  const sizes = gsap.matchMedia();
+  sizes.add({ isPhone: "(max-width: 700px)", isWide: "(min-width: 701px)" }, ({ conditions: { isPhone } }) => {
+    const text = isPhone ? 0.27 : 0.6;
+    gsap.timeline(along(".out"))
+      .to(".out__cover", { autoAlpha: 0, duration: 0.1 }, 0.01)
+      .from(".out__text .mask > span", { yPercent: 105, duration: 0.16, stagger: 0.05, ease: "power3.out" }, text)
+      .from(".out__text > p", { y: 40, autoAlpha: 0, duration: 0.12, stagger: 0.05, ease: "power2.out" }, text + 0.12)
+      .set({}, {}, 1);
+  });
 
   // The two companies slide together like doors. On a phone they are below each other.
-  gsap.matchMedia().add("(min-width: 701px)", () => {
+  sizes.add("(min-width: 701px)", () => {
     gsap.from(".firm", { xPercent: (i) => (i ? 60 : -60), ease: "none", scrollTrigger: { trigger: ".firms__pair", start: "top bottom", end: "top 50%", scrub: true } });
   });
 
@@ -91,6 +95,15 @@ export function setupScroll({ still }) {
     reveal(year.querySelectorAll("li"), { y: 24, autoAlpha: 0, stagger: 0.06 }, year);
   }
   gsap.from(".contact__title > *", { yPercent: 60, stagger: 0.06, ease: "none", scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom bottom", scrub: true } });
+
+  // All positions above are measured once. Measure again when something changes the height of the page.
+  let tall = document.body.offsetHeight;
+  const measure = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
+  new ResizeObserver(() => {
+    if (Math.abs(document.body.offsetHeight - tall) < 2) return;
+    tall = document.body.offsetHeight;
+    measure.restart(true);
+  }).observe(document.body);
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 
   return { goTo };
