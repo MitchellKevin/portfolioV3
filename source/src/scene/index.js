@@ -7,6 +7,7 @@ import { buildMitchell } from "./mitchell.js";
 import { buildProjects } from "./projects.js";
 import { buildRoom, ROOM } from "./room.js";
 import { draw, photo } from "./textures.js";
+import { darkness } from "./time.js";
 
 const FOV = 17;
 
@@ -99,6 +100,15 @@ export async function createScene({ canvas, hero, stage, dive, out, frame, stage
   const rim = new THREE.DirectionalLight("#dfeaff", 0);
   scene.add(sun, sun.target, fill, lampLight, screenLight, rim, rim.target);
   for (const light of [sun, fill, rim]) light.layers.enableAll();
+
+  // At night the room is lit by its lamps. An object shown by itself always gets daylight.
+  function lightFor(dark) {
+    sun.intensity = mix(2.1, 1.05, dark);
+    fill.intensity = mix(0.55, 0.3, dark);
+    scene.environmentIntensity = mix(0.66, 0.4, dark);
+    lampLight.intensity = mix(0.42, 1.5, dark);
+    screenLight.intensity = mix(0.22, 0.6, dark);
+  }
 
   /* ---------- The room, framed on the page ---------- */
 
@@ -327,8 +337,10 @@ export async function createScene({ canvas, hero, stage, dive, out, frame, stage
     renderer.setScissorTest(false);
     renderer.clear();
     renderer.setScissorTest(true);
+    lightFor(darkness());
     if (showRoom) drawRoom(p);
     if (showFrame) drawFrame(q);
+    lightFor(0);
     for (const [view, box] of shown) drawObject(view, box);
     if (showRoom) listeners.forEach((fn) => fn());
   }

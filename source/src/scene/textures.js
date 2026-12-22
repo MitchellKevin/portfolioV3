@@ -205,24 +205,54 @@ export function faceTexture(blink) {
 }
 
 // Facade of a canal house, seen through the window.
-export function facade(wall, seed) {
+export function facade(wall, seed, night = false) {
   return draw(256, 512, (c, w, h) => {
     const random = seeded(seed);
     c.fillStyle = wall;
     c.fillRect(0, 0, w, h);
     c.fillStyle = "rgba(0,0,0,.07)";
     for (let y = 0; y < h; y += 8) c.fillRect(0, y, w, 1.5);
+    if (night) {
+      c.fillStyle = "rgba(13,18,38,.74)";
+      c.fillRect(0, 0, w, h);
+    }
+    const sill = night ? "#6d6a72" : "#f2ece2";
     for (let row = 0; row < 4; row++) {
       for (let col = 0; col < 3; col++) {
-        const x = 26 + col * 74, y = 120 + row * 96;
-        c.fillStyle = "#f2ece2";
+        const x = 26 + col * 74, y = 120 + row * 96, chance = random();
+        if (night && chance > 0.4) {
+          // Light from inside falls on the wall around the window
+          const s = c.createRadialGradient(x + 28, y + 32, 20, x + 28, y + 32, 78);
+          s.addColorStop(0, "rgba(255,190,96,.5)");
+          s.addColorStop(1, "rgba(255,190,96,0)");
+          c.fillStyle = s;
+          c.fillRect(x - 50, y - 46, 156, 156);
+        }
+        c.fillStyle = sill;
         c.fillRect(x - 6, y - 6, 68, 76);
-        c.fillStyle = random() > 0.55 ? "#ffe2ab" : "#4b5054";
+        if (night) c.fillStyle = chance > 0.7 ? "#ffd88c" : chance > 0.4 ? "#ffbe62" : "#1b2234";
+        else c.fillStyle = chance > 0.55 ? "#ffe2ab" : "#4b5054";
         c.fillRect(x, y, 56, 64);
-        c.fillStyle = "#f2ece2";
+        c.fillStyle = sill;
         c.fillRect(x + 26, y, 4, 64);
         c.fillRect(x, y + 24, 56, 4);
       }
     }
   });
+}
+
+// One picture that fades between its day and its night version
+export function dayAndNight(day, night) {
+  const { width, height } = day.image;
+  const both = draw(width, height, () => {});
+  const c = both.image.getContext("2d");
+  both.show = (dark) => {
+    c.globalAlpha = 1;
+    c.drawImage(day.image, 0, 0, width, height);
+    c.globalAlpha = dark;
+    c.drawImage(night.image, 0, 0, width, height);
+    both.needsUpdate = true;
+  };
+  both.show(0);
+  return both;
 }

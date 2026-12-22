@@ -2,13 +2,15 @@
 import * as THREE from "three";
 import { C } from "./palette.js";
 import {
-  at, ball, box, black, chrome, cylinder, glow, group, lathe, paint, printed, ring, seeded, sheet, surface, tube,
+  at, ball, box, black, chrome, cylinder, glow, group, lathe, paint, printed, ring, seeded, sheet, surface, tube, useBakedLight,
 } from "./kit.js";
-import { draw, facade, grain, rug, stickyNote, wood } from "./textures.js";
+import { dayAndNight, draw, facade, grain, rug, stickyNote, wood } from "./textures.js";
+import { darkness, deskTime } from "./time.js";
 import { christmasTree } from "./tree.js";
 
 export const ROOM = { left: -2.35, right: 2.35, back: -0.95, front: 0.8, height: 2.12 };
 const WINDOW = { x0: 0.7, x1: 1.6, y0: 1.17, y1: 1.86 };
+const MOON = { x: 560, y: 150 }; // in the picture of the sky
 
 const trim = () => paint(C.trim, 0.55);
 const oak = () => printed(wood(...C.oak), 0.5);
@@ -103,16 +105,44 @@ function windowWithView() {
   for (const y of [y0 + 0.015, y1 - 0.015]) bar(w, 0.03, cx, y, -0.03, 0.035);
 
   // Outside: sky, canal houses, water and a small boat
-  const outside = new THREE.Group();
-  const sky = draw(8, 256, (c) => {
-    const s = c.createLinearGradient(0, 0, 0, 256);
-    s.addColorStop(0, "#b9c3c8");
-    s.addColorStop(0.75, "#f6e6d2");
+  const outside = new THREE.Group(), pictures = [];
+  const lit = (day, night) => {
+    const map = dayAndNight(day, night);
+    pictures.push(map);
+    return new THREE.MeshBasicMaterial({ map, toneMapped: false });
+  };
+  const sky = (top, bottom, extra) => draw(1024, 566, (c, w, h) => {
+    const s = c.createLinearGradient(0, 0, 0, h);
+    s.addColorStop(0, top);
+    s.addColorStop(0.75, bottom);
     c.fillStyle = s;
-    c.fillRect(0, 0, 8, 256);
+    c.fillRect(0, 0, w, h);
+    extra?.(c);
   });
-  const lit = (map) => new THREE.MeshBasicMaterial({ map, toneMapped: false });
-  outside.add(at(sheet(1.9, 1.05, lit(sky)), cx, cy, z - 0.62));
+  const starsAndMoon = (c) => {
+    const random = seeded(12);
+    for (let i = 0; i < 150; i++) {
+      c.fillStyle = `rgba(255,250,235,${0.35 + random() * 0.6})`;
+      const size = 1.2 + random() * 1.8;
+      c.fillRect(random() * 1024, random() * 330, size, size);
+    }
+    const s = c.createRadialGradient(MOON.x, MOON.y, 10, MOON.x, MOON.y, 80);
+    s.addColorStop(0, "rgba(255,244,214,.55)");
+    s.addColorStop(1, "rgba(255,244,214,0)");
+    c.fillStyle = s;
+    c.fillRect(MOON.x - 80, MOON.y - 80, 160, 160);
+    c.fillStyle = "#fff3d2";
+    c.beginPath();
+    c.arc(MOON.x, MOON.y, 19, 0, 7);
+    c.fill();
+    c.fillStyle = "rgba(214,196,158,.55)";
+    for (const [mx, my, r] of [[-6, -4, 4.5], [6, 5, 3.5], [3, -9, 2.5], [-5, 8, 2.5]]) {
+      c.beginPath();
+      c.arc(MOON.x + mx, MOON.y + my, r, 0, 7);
+      c.fill();
+    }
+  };
+  outside.add(at(sheet(1.9, 1.05, lit(sky("#b9c3c8", "#f6e6d2"), sky("#0b1226", "#39406a", starsAndMoon))), cx, cy, z - 0.62));
 
   const houses = [
     ["#7d5a4a", 0.24, 0.5, "step"], ["#35332f", 0.2, 0.6, "bell"], ["#c0a184", 0.23, 0.46, "point"],
@@ -142,23 +172,33 @@ function windowWithView() {
     const geo = new THREE.ShapeGeometry(s, 16);
     const p = geo.attributes.position, uv = geo.attributes.uv;
     for (let k = 0; k < p.count; k++) uv.setXY(k, p.getX(k) / hw + 0.5, p.getY(k) / (hh + roof));
-    const house = new THREE.Mesh(geo, lit(facade(color, i + 5)));
+    const house = new THREE.Mesh(geo, lit(facade(color, i + 5), facade(color, i + 5, true)));
     outside.add(at(house, x + hw / 2, y0 - 0.12, z - 0.5 + (i % 2) * 0.012));
     x += hw + 0.004;
   });
-  const water = draw(256, 64, (c) => {
-    c.fillStyle = "#6f7b7e";
+  const water = (color, light, shade, night) => draw(256, 64, (c) => {
+    c.fillStyle = color;
     c.fillRect(0, 0, 256, 64);
     const random = seeded(4);
     for (let i = 0; i < 70; i++) {
-      c.fillStyle = random() > 0.5 ? "rgba(255,255,255,.32)" : "rgba(30,36,40,.28)";
+      c.fillStyle = random() > 0.5 ? light : shade;
       c.fillRect(random() * 256, random() * 64, 10 + random() * 30, 2);
     }
+    // The lit windows shimmer in the water
+    for (let i = 0; night && i < 90; i++) {
+      c.fillStyle = `rgba(255,190,96,${0.2 + random() * 0.5})`;
+      c.fillRect(20 + Math.floor(random() * 15) * 15 + random() * 3, random() * 52, 5 + random() * 5, 1.5);
+    }
   });
-  outside.add(at(sheet(1.9, 0.36, lit(water)), cx, y0 - 0.05, z - 0.4, -0.5));
+  const canal = lit(water("#6f7b7e", "rgba(255,255,255,.32)", "rgba(30,36,40,.28)"), water("#141b30", "rgba(120,140,190,.3)", "rgba(4,7,18,.4)", true));
+  outside.add(at(sheet(1.9, 0.36, canal), cx, y0 - 0.05, z - 0.4, -0.5));
+  const own = (color) => useBakedLight(new THREE.MeshStandardMaterial({ color, roughness: 0.5 }));
+  const hull = own(C.accent), cabin = own(C.white), lantern = own("#ffce7a");
+  lantern.emissive.set("#ffb648");
   const boat = group(
-    at(box(0.24, 0.045, 0.05, 0.018, paint(C.accent, 0.5)), 0, 0, 0),
-    at(box(0.1, 0.045, 0.04, 0.008, paint(C.white, 0.5)), -0.03, 0.04, 0)
+    at(box(0.24, 0.045, 0.05, 0.018, hull), 0, 0, 0),
+    at(box(0.1, 0.045, 0.04, 0.008, cabin), -0.03, 0.04, 0),
+    at(ball(0.011, lantern, 12), 0.035, 0.05, 0.012)
   );
   boat.name = "boat";
   boat.userData.dynamic = true;
@@ -178,6 +218,16 @@ function windowWithView() {
   );
   pot.children[1].scale.set(1, 1.25, 1);
   g.add(outside, at(pot, x0 + 0.1, y0, z + 0.075));
+
+  let shown = null;
+  g.userData.show = (dark) => {
+    if (shown !== null && Math.abs(dark - shown) < 0.01) return;
+    shown = dark;
+    pictures.forEach((picture) => picture.show(dark));
+    hull.color.set(C.accent).multiplyScalar(1 - dark * 0.72);
+    cabin.color.set(C.white).multiplyScalar(1 - dark * 0.72);
+    lantern.emissiveIntensity = dark * 3;
+  };
   return g;
 }
 
@@ -252,8 +302,8 @@ function clock() {
     at(cylinder(0.009, 0.009, 0.012, black()), 0, 0, 0.026, Math.PI / 2)
   );
   g.userData.tick = () => {
-    const now = new Date();
-    const s = now.getSeconds(), m = now.getMinutes() + s / 60, h = now.getHours() + m / 60;
+    const now = deskTime();
+    const s = now.getUTCSeconds(), m = now.getUTCMinutes() + s / 60, h = now.getUTCHours() + m / 60;
     seconds.rotation.z = (-s / 60) * Math.PI * 2;
     minutes.rotation.z = (-m / 60) * Math.PI * 2;
     hours.rotation.z = (-h / 12) * Math.PI * 2;
@@ -360,7 +410,8 @@ function racket() {
 const CHRISTMAS = true;
 
 export function buildRoom(art) {
-  const g = group(shell(), windowWithView(), stringLights());
+  const view = windowWithView();
+  const g = group(shell(), view, stringLights());
   const z = ROOM.back + 0.004;
 
   const poster = at(frame(art.studio, 0.5, 0.46, oak(), 0.03, 1), -0.6, 1.61, z);
@@ -389,6 +440,7 @@ export function buildRoom(art) {
 
   g.userData.tick = (t) => {
     wallClock.userData.tick();
+    view.userData.show(darkness());
     green.userData.tick?.(t);
     const boat = g.getObjectByName("boat");
     if (boat) {
