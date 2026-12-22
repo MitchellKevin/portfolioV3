@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitchell Scholte | Things I made</title>
+  <meta name="description" content="The portfolio of Mitchell Scholte: playful things for the web, and the desk they live on.">
+  <meta name="theme-color" content="#e8e4df">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <!-- One canvas for everything in 3D. It lies between the backgrounds and the text. -->
+  <canvas class="scene" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- While .dive scrolls by, its view stays put and the camera flies into the computer -->
+    <div class="dive">
+      <div class="dive__view">
+        <section class="hero">
+          <h1 class="name">
+            <span class="name__mask"><span class="name__word">Mitchell</span></span>
+
+            <!-- The face. face.js moves the .face-* groups towards the cursor. -->
+            <svg class="face" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <!-- Clips the shoulders to the circle, but lets the hair stick out on top. -->
+                <clipPath id="face-clip">
+                  <path d="M0-30H200V100A100 100 0 0 1 0 100Z" />
+                </clipPath>
+                <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff6e6" />
+                  <stop offset="1" stop-color="#eec8b4" />
+                </linearGradient>
+                <radialGradient id="hair" cx=".68" cy=".25" r=".7">
+                  <stop offset="0" stop-color="#7a5a41" />
+                  <stop offset=".5" stop-color="#43291a" />
+                  <stop offset="1" stop-color="#2e1a0f" />
+                </radialGradient>
+              </defs>
+              <!-- Also used at the bottom of the page -->
+              <g id="face">
+                <circle cx="100" cy="100" r="100" fill="#4f4b47" />
+                <g clip-path="url(#face-clip)">
+                  <path d="M30 215C34 176 66 164 100 164S166 176 170 215Z" fill="#ff4a1c" />
+                  <g class="face-head">
+                    <path d="M45 82C45 30 155 30 155 82C157 128 130 168 100 174C70 168 43 128 45 82Z" fill="url(#skin)" />
+                    <g class="face-features">
+                      <g fill="none" stroke="#0b0f0d" stroke-linecap="square">
+                        <path d="M62 80L88 90M138 80L112 90" stroke="#2e1a0f" stroke-width="7" />
+                        <path d="M58 106Q73 90 89 102M142 106Q127 90 111 102" stroke-width="4" />
+                        <path d="M99 110C100 122 90 124 93 132Q95 135 102 134" stroke-width="4" />
+                        <path d="M83 149H117" stroke-width="5" />
+                      </g>
+                      <g class="face-eyes" fill="#0b0f0d">
+                        <circle cx="75" cy="106" r="9" />
+                        <circle cx="125" cy="106" r="9" />
+                      </g>
+                    </g>
+                    <path d="M36 112C20 28 58-8 100-8S180 28 164 112H156L149 82L138 90L129 64L116 84L102 58L88 84L74 64L64 90L51 82L44 112Z" fill="url(#hair)" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+
+            <span class="name__mask"><span class="name__word">Scholte</span></span>
+          </h1>
+
+          <nav class="nav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a class="nav__end" href="#contact">Say hi</a>
+          </nav>
+
+          <p class="intro">I build playful things for the web. Most of them end up on my desk.</p>
+
+          <!-- The room is framed to fit inside .stage -->
+          <div class="stage" role="img" aria-label="Mitchell at his desk, seen from behind, with a fishbowl, a globe and a small orange robot"></div>
+          <div class="tags">
+            <button class="tag" data-id="visdeurbel"><b>Visdeurbel</b> A month of fish, visualised</button>
+            <button class="tag" data-id="hackathon"><b>NEBULA-Xplorer</b> Second place, space hackathon</button>
+            <button class="tag" data-id="office"><b>The Agentic Office</b> A workplace for AI agents</button>
+            <button class="tag" data-id="studio"><b>MISC Studio</b> My own studio</button>
+          </div>
+
+          <section class="shelf" aria-labelledby="shelf-title">
+            <h2 id="shelf-title">On the desk:</h2>
+            <ul>
+              <li><a href="#visdeurbel">Visdeurbel <span>the fishbowl</span></a></li>
+              <li><a href="#hackathon">NEBULA-Xplorer <span>the globe</span></a></li>
+              <li><a href="#office">The Agentic Office <span>the robot</span></a></li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- What the computer shows once you are inside -->
+        <section class="listing" id="work" aria-labelledby="work-title">
+          <h2 class="prompt" id="work-title"><b>~ $</b> ls ~/desk <span class="visually-hidden">(work)</span></h2>
+          <ol>
+            <li><a href="#visdeurbel"><span class="mask"><span>Visdeurbel</span></span><small>A month of fish, visualised</small></a></li>
+            <li><a href="#hackathon"><span class="mask"><span>NEBULA-Xplorer</span></span><small>Second place, space hackathon</small></a></li>
+            <li><a href="#office"><span class="mask"><span>The Agentic Office</span></span><small>A workplace for AI agents</small></a></li>
+          </ol>
+          <p class="prompt"><b>~ $</b> <i class="cursor"></i></p>
+        </section>
+      </div>
+    </div>
+
+    <article class="case case--visdeurbel" id="visdeurbel" style="--fit: 11.85vw">
+      <header class="case__head">
+        <p class="prompt"><b>~ $</b> open visdeurbel</p>
+        <h3 class="case__title"><span class="mask"><span>Visdeurbel</span></span></h3>
+      </header>
+      <div class="case__stage" data-object="visdeurbel"><img src="/images/object-visdeurbel.webp" alt="A fishbowl with three coloured fish" loading="lazy"></div>
+      <div class="case__text">
+        <p class="case__lead">In Utrecht you can ring a doorbell for a fish. In one month it rang 266,778 times, from 159 countries.</p>
+        <p>The Visdeurbel is an underwater camera at a lock. See a fish waiting? Ring the bell, and the lock keeper knows it is time to open. With a team of four we turned a month of that into one long scroll for Studio MOAN.</p>
+        <p>I built five of the chapters: the facts, the aquarium, the sonar, the cloud of languages and the bubbles. The raw log was 288 MB, so a script squeezes it down to about 40 KB before your browser sees it.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>June 2026</dd></div>
+          <div><dt>For</dt><dd>Studio MOAN, Utrecht</dd></div>
+          <div><dt>Team</dt><dd>Four CMD students</dd></div>
+          <div><dt>Built with</dt><dd>React, D3, GSAP, Python</dd></div>
+        </dl>
+        <p class="case__links">
+          <a href="https://vis-b05f.onrender.com" target="_blank" rel="noopener">See it live</a>
+          <a href="https://github.com/MitchellKevin/vis" target="_blank" rel="noopener">Code</a>
+        </p>
+        <div class="windows">
+          <figure class="window">
+            <div class="window__bar"><span>aquarium</span></div>
+            <video src="/media/aquarium.mp4" poster="/media/aquarium.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="An aquarium full of fish, each one standing for a share of the sightings"></video>
+            <figcaption>49,736 sightings in one tank. Click it and the fish scatter.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>languages</span></div>
+            <img src="/media/languages.webp" width="1280" height="800" loading="lazy" alt="A cloud of words for fish in many languages, the biggest are Fish, Ryba and Fisch">
+            <figcaption>The word for fish, in the languages of the people who rang.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>sonar</span></div>
+            <img src="/media/radar.webp" width="1280" height="800" loading="lazy" alt="A round sonar screen with the outlines of twelve fish species">
+            <figcaption>A sonar that lights up one species at a time.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>bubbles</span></div>
+            <img src="/media/bubbles.webp" width="1280" height="800" loading="lazy" alt="Bubbles with a fish inside, the purple catfish bubble is by far the biggest">
+            <figcaption>By weight, a handful of catfish beats everyone.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="case case--hackathon" id="hackathon" style="--fit: 11.6vw">
+      <header class="case__head">
+        <p class="prompt"><b>~ $</b> open nebula-xplorer</p>
+        <h3 class="case__title"><span class="mask"><span>NEBULA-</span></span> <span class="mask"><span>Xplorer</span></span></h3>
+      </header>
+      <div class="case__stage" data-object="hackathon"><img src="/images/object-hackathon.webp" alt="A globe with a small satellite in orbit around it" loading="lazy"></div>
+      <div class="case__text">
+        <p class="case__lead">A website for a space telescope, made at a hackathon. It came second.</p>
+        <p>SRON, the Dutch institute for space research, is working on NEBULA-Xplorer: an X-ray telescope small enough to share a rocket. Somebody still had to explain it to people who are not astronomers.</p>
+        <p>I made the turning Earth you land on, and the 3D satellite you can spin around. Click a part and it tells you what it does.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>March 2026</dd></div>
+          <div><dt>For</dt><dd>SRON</dd></div>
+          <div><dt>Result</dt><dd>Second place</dd></div>
+          <div><dt>Built with</dt><dd>JavaScript, three.js</dd></div>
+        </dl>
+        <p class="case__links">
+          <a href="https://mitchellkevin.github.io/Space/" target="_blank" rel="noopener">See it live</a>
+          <a href="https://github.com/MitchellKevin/Space" target="_blank" rel="noopener">Code</a>
+        </p>
+        <div class="windows">
+          <figure class="window">
+            <div class="window__bar"><span>earth</span></div>
+            <video src="/media/earth.mp4" poster="/media/earth.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="The NEBULA-Xplorer website, with a slowly turning Earth"></video>
+            <figcaption>You start in orbit. The Earth turns while you read.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>spacecraft</span></div>
+            <video src="/media/satellite.mp4" poster="/media/satellite.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="A 3D satellite with green solar panels, turning around"></video>
+            <figcaption>Drag it, spin it, click the dots.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="case case--office" id="office" style="--fit: 10.4vw">
+      <header class="case__head">
+        <p class="prompt"><b>~ $</b> open the-agentic-office</p>
+        <h3 class="case__title"><span class="mask"><span>The Agentic</span></span> <span class="mask"><span>Office</span></span></h3>
+      </header>
+      <div class="case__stage" data-object="office"><img src="/images/object-office.webp" alt="A small orange robot with a dot-matrix face, waving" loading="lazy"></div>
+      <div class="case__text">
+        <p class="case__lead">My AI agents kept scrolling past in a terminal. So I built them an office.</p>
+        <p>Every Claude Code session becomes a robot at a desk. You can see who is typing, who is done and who needs you, because that one stands up and waves. Every project is a building, every department a floor, and robots take the glass lift to hand over their work.</p>
+        <p>It runs on your own computer and sends nothing out. There is not a single package in it. I even wrote the 3D engine myself, in 659 lines.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>November 2026</dd></div>
+          <div><dt>For</dt><dd>Anyone with too many agents</dd></div>
+          <div><dt>Price</dt><dd>Free, with the code open to read</dd></div>
+          <div><dt>Built with</dt><dd>Node, plain WebGL</dd></div>
+        </dl>
+        <p class="case__links">
+          <a href="https://the-agentic-office.com" target="_blank" rel="noopener">See it live</a>
+          <a href="https://github.com/MitchellKevin/the-agentic-office" target="_blank" rel="noopener">Code</a>
+        </p>
+        <div class="windows">
+          <figure class="window">
+            <div class="window__bar"><span>city</span></div>
+            <video src="/media/office-city.mp4" poster="/media/office-city.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A 3D city with a glass office building, each floor labelled with a department"></video>
+            <figcaption>One building per project, in a city with its own traffic.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>robot</span></div>
+            <video src="/media/office-robot.mp4" poster="/media/office-robot.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="A blue robot typing at a desk"></video>
+            <figcaption>Hard at work. The eyes show how it is going.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>night</span></div>
+            <video src="/media/office-night.mp4" poster="/media/office-night.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="The same office at night, with robots working behind lit windows"></video>
+            <figcaption>Day and night follow your clock.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- And back out of the computer. The view shrinks into .out__frame. -->
+    <div class="out">
+      <section class="out__view" id="about" aria-labelledby="about-title">
+        <div class="out__frame" role="img" aria-label="Mitchell turned around on his chair, waving at you"></div>
+        <div class="out__text">
+          <h2 id="about-title"><span class="mask"><span>Oh hi,</span></span> <span class="mask"><span>I’m</span></span> <span class="mask"><span>Mitchell</span></span></h2>
+          <p class="out__lead">I study Communication and Multimedia Design in Amsterdam. I came from Technical Computer Science, so I like to design a thing and then build it too.</p>
+          <p>I also run two companies, and I was a teaching assistant for front-end.</p>
+        </div>
+        <div class="out__cover" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- Two halves that slide together like doors -->
+    <section class="firms" id="studio" aria-labelledby="firms-title">
+      <h2 id="firms-title">I also run two companies. One builds websites, the other checks if they are safe.</h2>
+      <div class="firms__pair">
+        <article class="firm firm--misc">
+          <h3 class="case__title">
+            <span class="mask"><span>MISC <svg viewBox="184 158 193 143" aria-hidden="true"><path d="M186 163q0-3 3-3h7l70 49-18 15q-17 14-17 34v41l-45-29zM242 299v-38q0-17 14-28l67-56q20-17 42-17h6v45q-13 1-25 11l-86 73q-10 9-18 10z" /><circle cx="351" cy="263" r="23.6" /></svg></span></span>
+            <span class="mask"><span>Studio</span></span>
+          </h3>
+          <p class="case__lead">Every pixel matters. I design a website, build it and check its security.</p>
+          <p>There is one person from the first sketch to the launch, so nothing gets lost on the way. That person is me.</p>
+          <p class="case__links"><a href="https://miscstudio.nl" target="_blank" rel="noopener">Visit the studio</a></p>
+          <figure class="window">
+            <div class="window__bar"><span>miscstudio.nl</span></div>
+            <video src="/media/misc-studio.mp4" poster="/media/misc-studio.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="The MISC Studio homepage, with a logo made of blue dots that move away from the mouse"></video>
+            <figcaption>The logo is made of dots. Poke it with your mouse.</figcaption>
+          </figure>
+        </article>
+        <article class="firm firm--day">
+          <h3 class="case__title">
+            <span class="mask"><span>Day-to-</span></span>
+            <span class="mask"><span>Day <svg viewBox="28 0 340 401" aria-hidden="true"><path class="shield" d="M198 1Q125 53 39 62 30 140 43 200 70 325 198 400 330 325 354 200 367 140 359 62 270 53 198 1z" /><g class="lines"><path d="M173 110 90 185l60 62M212 97v109l-10 14v110M172 202v128M266 153v10l27 25-49 42v23" /><circle cx="212" cy="77" r="19.5" /><circle cx="172" cy="182" r="15" /><circle cx="266" cy="131" r="18" /><circle cx="242" cy="271" r="18" /></g></svg></span></span>
+          </h3>
+          <p class="case__lead">It finds the leaks in a website before somebody else does.</p>
+          <p>It runs 45 checks on security and EU rules, watches if a site is online, and explains it all in a report without jargon.</p>
+          <p class="case__links"><a href="https://day-to-day.nl" target="_blank" rel="noopener">See how it works</a></p>
+          <figure class="window">
+            <div class="window__bar"><span>day-to-day.nl</span></div>
+            <video src="/media/day-to-day.mp4" poster="/media/day-to-day.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="A landscape of lines at night. Peaks turn red and yellow, then sink back to a flat green plain"></video>
+            <figcaption>A website as a landscape. Whatever sticks out gets found.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="years" aria-labelledby="years-title">
+      <h2 id="years-title">How I got to this desk</h2>
+      <ol>
+        <li class="year">
+          <h3>2021</h3>
+          <ul>
+            <li><b>Technical Computer Science</b> <span>Hogeschool van Amsterdam</span></li>
+          </ul>
+        </li>
+        <li class="year">
+          <h3>2023</h3>
+          <ul>
+            <li><b>Communication and Multimedia Design</b> <span>Hogeschool van Amsterdam</span></li>
+          </ul>
+        </li>
+        <li class="year">
+          <h3>2025</h3>
+          <ul>
+            <li><b>UX/UI internship</b> <span>Ecocharting</span></li>
+            <li><b>Started a software company</b> <span>Day-to-Day</span></li>
+            <li><b>Teaching assistant, front-end</b> <span>Hogeschool van Amsterdam</span></li>
+            <li><b>Junior Software Developer</b> <span>Amazon, certificate</span></li>
+            <li><b>Ethical Hacking with Open Source Tools</b> <span>IBM, certificate</span></li>
+            <li><b>Minor Business Law</b> <span>Hogeschool van Amsterdam</span></li>
+          </ul>
+        </li>
+        <li class="year">
+          <h3>2026</h3>
+          <ul>
+            <li><b>Minor Web Design and Development</b> <span>Hogeschool van Amsterdam</span></li>
+            <li><b>Second place, space hackathon</b> <span>SRON</span></li>
+            <li><b>The Visdeurbel, visualised</b> <span>Studio MOAN</span></li>
+            <li><b>The Agentic Office</b> <span>My own</span></li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2 class="contact__title">
+      <span>Say</span>
+      <svg class="face" viewBox="0 0 200 200" aria-hidden="true"><use href="#face" /></svg>
+      <span>hi</span>
+    </h2>
+    <p class="contact__links">
+      <a href="https://www.linkedin.com/in/mitchell-scholte-a10652238/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/MitchellKevin" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Back to my desk</a>
+    </p>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

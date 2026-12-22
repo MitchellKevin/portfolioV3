@@ -1,792 +1,331 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mitchell Scholte — Full-Stack Developer</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="project-carousel.css">
-    <link rel="stylesheet" href="premium.css">
-    <link rel="stylesheet" href="blog.css">
-    <link rel="icon" href="img/logo.png" type="image/x-icon">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <meta name="description" content="I am Mitchell Scholte, a full-stack developer specializing in building responsive and user-friendly web applications using Javascript and Java. With a focus on security and User Experience Design." />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitchell Scholte | Things I made</title>
+  <meta name="description" content="The portfolio of Mitchell Scholte: playful things for the web, and the desk they live on.">
+  <meta name="theme-color" content="#e8e4df">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/assets/index-Bb1TIYhv.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BNoeG09y.css">
 </head>
-<body class="dark-mode">
-    <!-- SKIP TO CONTENT (keyboard accessibility) -->
-    <a href="#main-content" class="skip-link" data-i18n="skip.link">Skip to content</a>
+<body>
+  <!-- One canvas for everything in 3D. It lies between the backgrounds and the text. -->
+  <canvas class="scene" aria-hidden="true"></canvas>
 
-    <!-- CINEMATIC WEBGL BG + OVERLAYS (injected by cinematic.js as failsafe) -->
-    <canvas id="webgl-bg" aria-hidden="true"></canvas>
-    <div id="vignette" aria-hidden="true"></div>
-    <div id="spotlight" aria-hidden="true"></div>
-    <div id="scanlines" aria-hidden="true"></div>
+  <main>
+    <!-- While .dive scrolls by, its view stays put and the camera flies into the computer -->
+    <div class="dive">
+      <div class="dive__view">
+        <section class="hero">
+          <h1 class="name">
+            <span class="name__mask"><span class="name__word">Mitchell</span></span>
 
-    <!-- PAGE LOADER -->
-    <div id="page-loader" aria-hidden="true"><span id="loader-phrase"></span><span id="loader-count">0</span></div>
-    <!-- FILM GRAIN OVERLAY -->
-    <div id="grain-overlay" aria-hidden="true"></div>
-    <!-- STICKY NAVBAR -->
-    <header id="main-header">
-        <a href="#hero" class="header-logo-link">
-            <img src="img/logo.png" id="logo" alt="Logo">
-            <span class="header-name">Mitchell Scholte</span>
-        </a>
-        <nav class="header-nav" id="header-nav">
-            <a href="#hero" class="nav-link" data-section="hero" data-i18n="nav.home">Home</a>
-            <a href="#Features" class="nav-link" data-section="Features" data-i18n="nav.skills">Skills</a>
-            <a href="#projects" class="nav-link" data-section="projects" data-i18n="nav.projects">Projects</a>
-            <a href="#Timeline" class="nav-link" data-section="Timeline" data-i18n="nav.timeline">Timeline</a>
-            <a href="#Licenses" class="nav-link" data-section="Licenses" data-i18n="nav.certs">Certs</a>
-            <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a>
-            <a href="#blog-teaser" class="nav-link" data-section="blog-teaser" data-i18n="nav.blog">Blog</a>
-            <a href="terminal.html" class="nav-link" data-i18n="nav.terminal">Terminal</a>
-        </nav>
-        <div class="header-right">
-            <div id="lang-toggle" class="lang-pill" role="group" aria-label="Switch language">
-                <button type="button" class="lang-pill-opt is-active" data-lang="en">EN</button>
-                <button type="button" class="lang-pill-opt" data-lang="nl">NL</button>
-                <span class="lang-pill-thumb" aria-hidden="true"></span>
-            </div>
-            <button id="light-dark-mode-toggle" type="button" role="switch" aria-checked="true" data-i18n-attr="aria-label:theme.aria" aria-label="Toggle dark and light mode" class="theme-toggle">
-                <span class="theme-toggle-track" aria-hidden="true">
-                    <span class="theme-toggle-stars">
-                        <span class="star"></span>
-                        <span class="star"></span>
-                        <span class="star"></span>
-                        <span class="star"></span>
-                    </span>
-                    <span class="theme-toggle-clouds">
-                        <span class="cloud"></span>
-                        <span class="cloud"></span>
-                    </span>
-                    <span class="theme-toggle-thumb"></span>
-                </span>
-            </button>
-            <button class="mobile-menu-btn" id="mobile-menu-btn" data-i18n-attr="aria-label:menu.aria" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
+            <!-- The face. face.js moves the .face-* groups towards the cursor. -->
+            <svg class="face" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <!-- Clips the shoulders to the circle, but lets the hair stick out on top. -->
+                <clipPath id="face-clip">
+                  <path d="M0-30H200V100A100 100 0 0 1 0 100Z" />
+                </clipPath>
+                <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff6e6" />
+                  <stop offset="1" stop-color="#eec8b4" />
+                </linearGradient>
+                <radialGradient id="hair" cx=".68" cy=".25" r=".7">
+                  <stop offset="0" stop-color="#7a5a41" />
+                  <stop offset=".5" stop-color="#43291a" />
+                  <stop offset="1" stop-color="#2e1a0f" />
+                </radialGradient>
+              </defs>
+              <!-- Also used at the bottom of the page -->
+              <g id="face">
+                <circle cx="100" cy="100" r="100" fill="#4f4b47" />
+                <g clip-path="url(#face-clip)">
+                  <path d="M30 215C34 176 66 164 100 164S166 176 170 215Z" fill="#ff4a1c" />
+                  <g class="face-head">
+                    <path d="M45 82C45 30 155 30 155 82C157 128 130 168 100 174C70 168 43 128 45 82Z" fill="url(#skin)" />
+                    <g class="face-features">
+                      <g fill="none" stroke="#0b0f0d" stroke-linecap="square">
+                        <path d="M62 80L88 90M138 80L112 90" stroke="#2e1a0f" stroke-width="7" />
+                        <path d="M58 106Q73 90 89 102M142 106Q127 90 111 102" stroke-width="4" />
+                        <path d="M99 110C100 122 90 124 93 132Q95 135 102 134" stroke-width="4" />
+                        <path d="M83 149H117" stroke-width="5" />
+                      </g>
+                      <g class="face-eyes" fill="#0b0f0d">
+                        <circle cx="75" cy="106" r="9" />
+                        <circle cx="125" cy="106" r="9" />
+                      </g>
+                    </g>
+                    <path d="M36 112C20 28 58-8 100-8S180 28 164 112H156L149 82L138 90L129 64L116 84L102 58L88 84L74 64L64 90L51 82L44 112Z" fill="url(#hair)" />
+                  </g>
+                </g>
+              </g>
+            </svg>
 
-    <!-- MOBILE NAV DRAWER -->
-    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
-    <nav class="mobile-nav" id="mobile-nav">
-        <a href="#hero" class="mobile-nav-link" data-i18n="nav.home">Home</a>
-        <a href="#Features" class="mobile-nav-link" data-i18n="nav.skills">Skills</a>
-        <a href="#projects" class="mobile-nav-link" data-i18n="nav.projects">Projects</a>
-        <a href="#Timeline" class="mobile-nav-link" data-i18n="nav.timeline">Timeline</a>
-        <a href="#Licenses" class="mobile-nav-link" data-i18n="nav.certs">Certs</a>
-        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
-        <a href="#blog-teaser" class="mobile-nav-link" data-i18n="nav.blog">Blog</a>
-        <a href="terminal.html" class="mobile-nav-link" data-i18n="nav.terminal">Terminal</a>
-    </nav>
+            <span class="name__mask"><span class="name__word">Scholte</span></span>
+          </h1>
 
-    <main id="main-content" tabindex="-1">
-        <!-- HERO -->
-        <section id="hero-border-wrapper">
-            <div id="hero-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <section id="hero">
-                    <div class="hero-text">
-                        <h2 class="hero-badge" data-i18n="hero.badge">Available for Part-Time Job</h2>
-                        <h1>
-                            <span class="hero-line-mask"><span class="hero-line-inner" data-i18n="hero.line1">Full-Stack</span></span>
-                            <span class="hero-line-mask"><span class="hero-line-inner" data-i18n="hero.line2">Engineer</span></span>
-                        </h1>
-                        <p data-i18n="hero.desc">Hi, I'm Mitchell. I build smart systems that connect code, people and purpose.
-Java · Javascript · Hardware · Pentesting. I turn creative ideas into functional software.</p>
-                        <div class="hero-stack-pills">
-                            <span class="pill">Java</span>
-                            <span class="pill">HTML</span>
-                            <span class="pill">CSS</span>
-                            <span class="pill">MERN</span>
-                            <span class="pill">Javascript</span>
-                            <span class="pill">GSAP</span>
-                            <span class="pill">Three.js</span>
-                            <span class="pill">D3</span>
-                        </div>
-                        <div class="hero-buttons">
-                            <a href="#contact"><button id="contact-button" data-i18n="hero.btn.contact" data-cursor="hi" data-cursor-nl="hoi">Contact Me</button></a>
-                            <a href="#projects"><button id="projects-button" data-i18n="hero.btn.projects">Projects</button></a>
-                            <!-- <a href="img/icons/Resume_Mitchell_Scholte.pdf" download="Mitchell-Scholte-CV.pdf"><button id="cv-button" type="button" data-cursor="grab" data-cursor-nl="pak">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                <span data-i18n="hero.btn.cv">Download CV</span>
-                            </button></a> -->
-                        </div>
-                    </div>
-                    <div class="hero-img" id="particle-slider">
-    <div class="slides">
-        <div class="slide" data-src="img/header_img.png"></div>
-    </div>
-    <canvas class="draw"></canvas>
-    <img class="hero-img-static" src="img/header_img.png" alt="Portrait of Mitchell Scholte" aria-hidden="true">
-</div>
-                </section>
-            </div>
-        </section>
+          <nav class="nav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a class="nav__end" href="#contact">Say hi</a>
+          </nav>
 
-        <!-- TOOLS CAROUSEL -->
-        <section id="tools">
-            <div id="tools-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="carosel">
-                    <div class="carousel-item"><img src="img/tools/VMB.png" alt="VirtualBox"></div>
-                    <div class="carousel-item"><img src="img/tools/Burp_Suite.png" alt="Burp Suite"></div>
-                    <div class="carousel-item"><img src="img/tools/Sony_alpha.png" alt="Sony"></div>
-                    <div class="carousel-item"><img src="img/tools/VSC.png" alt="Visual Studio Code"></div>
-                    <div class="carousel-item"><img src="img/tools/nmap.png" alt="Nmap"></div>
-                    <div class="carousel-item"><img src="img/tools/Metasploit.png" alt="Metasploit"></div>
-                    <div class="carousel-item"><img src="img/tools/git.png" alt="Git"></div>
-                    <div class="carousel-item"><img src="img/tools/DaVinci_Resolve_Studio.png" alt="Davinci Resolve"></div>
-                    <div class="carousel-item"><img src="img/tools/Lightroom.png" alt="Lightroom"></div>
-                    <div class="carousel-item"><img src="img/tools/Linux.png" alt="Linux"></div>
-                    <div class="carousel-item"><img src="img/tools/Xcode.png" alt="Xcode"></div>
-                    <div class="carousel-item"><img src="img/tools/Android_Studio.png" alt="Android Studio"></div>
-                    <div class="carousel-item"><img src="img/tools/Photoshop.png" alt="Photoshop"></div>
-                    <div class="carousel-item"><img src="img/tools/Kali_Linux.png" alt="Kali Linux"></div>
-                    <div class="carousel-item"><img src="img/tools/Figma.png" alt="Figma"></div>
-                    <div class="carousel-item"><img src="img/tools/IntelliJ.png" alt="IntelliJ IDEA"></div>
-                    <!-- Duplicates for seamless loop -->
-                    <div class="carousel-item"><img src="img/tools/VMB.png" alt="VirtualBox"></div>
-                    <div class="carousel-item"><img src="img/tools/Burp_Suite.png" alt="Burp Suite"></div>
-                    <div class="carousel-item"><img src="img/tools/Sony_alpha.png" alt="Sony"></div>
-                    <div class="carousel-item"><img src="img/tools/VSC.png" alt="Visual Studio Code"></div>
-                    <div class="carousel-item"><img src="img/tools/nmap.png" alt="Nmap"></div>
-                    <div class="carousel-item"><img src="img/tools/Metasploit.png" alt="Metasploit"></div>
-                    <div class="carousel-item"><img src="img/tools/git.png" alt="Git"></div>
-                    <div class="carousel-item"><img src="img/tools/DaVinci_Resolve_Studio.png" alt="Davinci Resolve"></div>
-                    <div class="carousel-item"><img src="img/tools/Lightroom.png" alt="Lightroom"></div>
-                    <div class="carousel-item"><img src="img/tools/Linux.png" alt="Linux"></div>
-                    <div class="carousel-item"><img src="img/tools/Xcode.png" alt="Xcode"></div>
-                    <div class="carousel-item"><img src="img/tools/Android_Studio.png" alt="Android Studio"></div>
-                    <div class="carousel-item"><img src="img/tools/Photoshop.png" alt="Photoshop"></div>
-                    <div class="carousel-item"><img src="img/tools/Kali_Linux.png" alt="Kali Linux"></div>
-                    <div class="carousel-item"><img src="img/tools/Figma.png" alt="Figma"></div>
-                    <div class="carousel-item"><img src="img/tools/IntelliJ.png" alt="IntelliJ IDEA"></div>
-                </div>
-            </div>
-        </section>
+          <p class="intro">I build playful things for the web. Most of them end up on my desk.</p>
 
-        <!-- ABOUT -->
-        <section id="about">
-            <div id="about-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="about-inner">
-                    <div class="about-text">
-                        <span class="about-eyebrow" data-i18n="about.eyebrow">The human behind the code</span>
-                        <h2 data-i18n-html="about.title">I bridge <em>hardware</em><br>and the web</h2>
-                        <p data-i18n="about.p1">I'm Mitchell — a full-stack developer from Amsterdam. I started out in Technical Computer Science, soldering circuits and chasing bugs in C, before falling for the web and the craft of building things people actually enjoy using.</p>
-                        <p data-i18n="about.p2">That mix never left me: I love the point where hardware meets software, where a security mindset meets clean UX, and where a wild idea turns into something that genuinely works.</p>
-                        <p data-i18n="about.p3">When I'm not building, I'm probably behind a camera, in a game, or taking something apart just to see how it ticks.</p>
-                    </div>
-                    <div class="about-side">
-                        <div class="about-photo">
-                            <img src="img/header_img.png" alt="Mitchell Scholte" loading="lazy">
-                        </div>
-                        <div class="about-now">
-                            <span class="about-now-title">
-                                <span class="now-dot" aria-hidden="true"></span>
-                                <span data-i18n="about.now.title">Right now</span>
-                            </span>
-                            <dl class="now-list">
-                                <dt data-i18n="about.now.learning">Learning</dt>
-                                <dd data-i18n="about.now.learning.v">React — Meta</dd>
-                                <dt data-i18n="about.now.building">Building</dt>
-                                <dd data-i18n="about.now.building.v">Making a visualization site for the Visdeurbel.nl</dd>
-                                <dt data-i18n="about.now.status">Status</dt>
-                                <dd data-i18n="about.now.status.v">available for an part-time job</dd>
-                                <dt data-i18n="about.now.fuel">Fuel</dt>
-                                <dd data-i18n="about.now.fuel.v">probably coffee ☕</dd>
-                            </dl>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FEATURES / SKILLS -->
-        <section id="Features">
-            <div id="feature-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="features_header">
-                    <h2 data-i18n="skills.title">What I Bring to the Table</h2>
-                    <p data-i18n="skills.subtitle">From concept to execution — I blend creativity with technical depth to build things that actually work.</p>
-                </div>
-                <div class="skills-toggle">
-                    <button id="hard-skills-btn" class="active" data-i18n="skills.tab.hard">Hard Skills</button>
-                    <button id="soft-skills-btn" data-i18n="skills.tab.soft">Soft Skills</button>
-                </div>
-                <div class="features_grid" id="hard-skills">
-                    <div class="feature_card">
-                        <div class="feature-card-top">
-                            <span class="feature-num">01</span>
-                            <div class="feature_icon"><img src="img/icons/webDev.png" alt="Web Dev"></div>
-                        </div>
-                        <h3 data-i18n="hard.1.title">Full-Stack Development</h3>
-                        <p data-i18n="hard.1.desc">I build modern, scalable websites and apps — from clean front-ends to complete back-end systems with databases and APIs.</p>
-                        <div class="feature-pills">
-                            <span class="fpill">JavaScript</span>
-                            <span class="fpill">Node.js</span>
-                            <span class="fpill">MongoDB</span>
-                            <span class="fpill">Java</span>
-                        </div>
-                    </div>
-                    <div class="feature_card">
-                        <div class="feature-card-top">
-                            <span class="feature-num">02</span>
-                            <div class="feature_icon"><img src="img/icons/prototyping.png" alt="Design"></div>
-                        </div>
-                        <h3 data-i18n="hard.3.title">Design &amp; Prototyping</h3>
-                        <p data-i18n="hard.3.desc">I turn rough ideas into polished, interactive prototypes — bridging the gap between concept and working product.</p>
-                        <div class="feature-pills">
-                            <span class="fpill">Figma</span>
-                            <span class="fpill">UX/UI</span>
-                            <span class="fpill">Hi-Fi</span>
-                            <span class="fpill">Wireframe</span>
-                        </div>
-                    </div>
-                                    <div class="feature_card">
-                        <div class="feature-card-top">
-                            <span class="feature-num">03</span>
-                            <div class="feature_icon"><img src="img/icons/hardware.png" alt="Embedded Systems"></div>
-                        </div>
-                        <h3 data-i18n="hard.2.title">Embedded Systems Engineering</h3>
-                        <p data-i18n="hard.2.desc">I design hardware-meets-software systems — bridging actuators, sensors, and real-time firmware to bring the physical and digital worlds together.</p>
-                        <div class="feature-pills">
-                            <span class="fpill">C / Python</span>
-                            <span class="fpill">Arduino</span>
-                            <span class="fpill">Raspberry PI</span>
-                            <span class="fpill">IoT</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="features_grid" id="soft-skills" style="display:none;">
-                    <div class="feature_card">
-                        <div class="feature-card-top">
-                            <span class="feature-num">01</span>
-                            <div class="feature_icon"><img src="img/icons/problem-solving.png" alt="Problem Solving"></div>
-                        </div>
-                        <h3 data-i18n="soft.1.title">Problem Solving</h3>
-                        <p data-i18n="soft.1.desc">I break down complex challenges from multiple angles and build practical solutions that move things forward — not just workarounds.</p>
-                        <div class="feature-pills">
-                            <span class="fpill" data-i18n="soft.1.pill1">Critical Thinking</span>
-                            <span class="fpill" data-i18n="soft.1.pill2">Analytical</span>
-                            <span class="fpill" data-i18n="soft.1.pill3">Creative</span>
-                        </div>
-                    </div>
-                    <div class="feature_card">
-                        <div class="feature-card-top">
-                            <span class="feature-num">02</span>
-                            <div class="feature_icon"><img src="img/icons/work-etic.png" alt="Work Ethic"></div>
-                        </div>
-                        <h3 data-i18n="soft.2.title">Work Ethic</h3>
-                        <p data-i18n="soft.2.desc">I show up, stay consistent, and deliver — reliable on deadlines, organized under pressure, and committed to doing quality work.</p>
-                        <div class="feature-pills">
-                            <span class="fpill" data-i18n="soft.2.pill1">Reliable</span>
-                            <span class="fpill" data-i18n="soft.2.pill2">Organized</span>
-                            <span class="fpill" data-i18n="soft.2.pill3">Deadline-Driven</span>
-                        </div>
-                    </div>
-                    <div class="feature_card">
-                        <div class="feature-card-top">
-                            <span class="feature-num">03</span>
-                            <div class="feature_icon"><img src="img/icons/teamwork.png" alt="Teamwork"></div>
-                        </div>
-                        <h3 data-i18n="soft.3.title">Collaboration</h3>
-                        <p data-i18n="soft.3.desc">I work openly with teams, share knowledge freely, and adapt my communication style to whoever I'm building with.</p>
-                        <div class="feature-pills">
-                            <span class="fpill" data-i18n="soft.3.pill1">Team Player</span>
-                            <span class="fpill" data-i18n="soft.3.pill2">Communication</span>
-                            <span class="fpill" data-i18n="soft.3.pill3">Adaptable</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- LANGUAGE CAROUSEL -->
-        <section id="language">
-            <div id="tools-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="carosel_language">
-                    <div class="carousel2-item"><img src="img/language/java.png" alt="Java"></div>
-                    <div class="carousel2-item"><img src="img/language/HTML.png" alt="HTML"></div>
-                    <div class="carousel2-item"><img src="img/language/CSS.png" alt="CSS"></div>
-                    <div class="carousel2-item"><img src="img/language/Javascript.png" alt="JavaScript"></div>
-                    <div class="carousel2-item"><img src="img/language/nodejs.png" alt="Node.js"></div>
-                    <div class="carousel2-item"><img src="img/language/mysql.png" alt="MySQL"></div>
-                    <div class="carousel2-item"><img src="img/language/mongodb.png" alt="MongoDB"></div>
-                    <div class="carousel2-item"><img src="img/language/Python.png" alt="Python"></div>
-                    <div class="carousel2-item"><img src="img/language/C.png" alt="C Language"></div>
-                    <!-- Duplicates -->
-                    <div class="carousel2-item"><img src="img/language/java.png" alt="Java"></div>
-                    <div class="carousel2-item"><img src="img/language/HTML.png" alt="HTML"></div>
-                    <div class="carousel2-item"><img src="img/language/CSS.png" alt="CSS"></div>
-                    <div class="carousel2-item"><img src="img/language/Javascript.png" alt="JavaScript"></div>
-                    <div class="carousel2-item"><img src="img/language/nodejs.png" alt="Node.js"></div>
-                    <div class="carousel2-item"><img src="img/language/mysql.png" alt="MySQL"></div>
-                    <div class="carousel2-item"><img src="img/language/mongodb.png" alt="MongoDB"></div>
-                    <div class="carousel2-item"><img src="img/language/Python.png" alt="Python"></div>
-                    <div class="carousel2-item"><img src="img/language/C.png" alt="C Language"></div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- SKILL GRAPH -->
-        <section id="skill-graph">
-            <div id="skill-graph-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="sg-header">
-                    <h2 data-i18n="sg.title">Skill Proficiency</h2>
-                    <p data-i18n="sg.subtitle">A snapshot of where I stand across code, design, and collaboration.</p>
-                </div>
-                <div class="sg-radar-grid">
-                    <div class="sg-radar-wrap" id="radar-coding"></div>
-                    <div class="sg-radar-wrap" id="radar-design"></div>
-                    <div class="sg-radar-wrap" id="radar-soft"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section id="projects">
-          <!-- Reduce-motion fallback grid (populated by effects.js) -->
-          <div class="projects-grid" id="projects-grid" aria-hidden="true"></div>
-          <div class="slider">
-            <span class="corner top-left"></span>
-            <span class="corner top-right"></span>
-            <span class="corner bottom-left"></span>
-            <span class="corner bottom-right"></span>
-            <div class="slider__header">
-              <span class="slider__label" data-i18n="projects.label">Projects</span>
-            </div>
-            <div class="slider__body">
-              <div class="slider__left">
-                <h2 class="slider__title" aria-live="polite"></h2>
-                <div class="slider__footer">
-                  <p class="slider__subtitle"></p>
-                  <a class="slider__cta" href="#" target="_blank" rel="noopener" data-i18n="projects.cta">View project →</a>
-                </div>
-              </div>
-              <div class="slider__right">
-                <div class="slider__images" data-cursor="view" data-cursor-nl="kijk"></div>
-              </div>
-            </div>
+          <!-- The room is framed to fit inside .stage -->
+          <div class="stage" role="img" aria-label="Mitchell at his desk, seen from behind, with a fishbowl, a globe and a small orange robot"></div>
+          <div class="tags">
+            <button class="tag" data-id="visdeurbel"><b>Visdeurbel</b> A month of fish, visualised</button>
+            <button class="tag" data-id="hackathon"><b>NEBULA-Xplorer</b> Second place, space hackathon</button>
+            <button class="tag" data-id="office"><b>The Agentic Office</b> A workplace for AI agents</button>
+            <button class="tag" data-id="studio"><b>MISC Studio</b> My own studio</button>
           </div>
+
+          <section class="shelf" aria-labelledby="shelf-title">
+            <h2 id="shelf-title">On the desk:</h2>
+            <ul>
+              <li><a href="#visdeurbel">Visdeurbel <span>the fishbowl</span></a></li>
+              <li><a href="#hackathon">NEBULA-Xplorer <span>the globe</span></a></li>
+              <li><a href="#office">The Agentic Office <span>the robot</span></a></li>
+            </ul>
+          </section>
         </section>
 
-        <!-- TIMELINE -->
-        <section id="Timeline">
-            <div id="timeline-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="timeline-header">
-                    <h2 data-i18n="timeline.title">My Journey</h2>
-                    <p data-i18n="timeline.subtitle">From curiosity to craft — each step shaped who I am as a developer.</p>
-                </div>
-                <div class="timeline-track">
-                    <div class="tl-line"><div class="tl-fill"></div></div>
-
-                    <div class="tl-item tl-left">
-                        <div class="tl-card">
-                            <span class="tl-year">2021</span>
-                            <p class="tl-text" data-i18n="tl.1.text">Technical Computer Science</p>
-                            <span class="tl-org">@AUAS</span>
-                        </div>
-                        <div class="tl-node"></div>
-                    </div>
-
-                    <div class="tl-item tl-right">
-                        <div class="tl-node"></div>
-                        <div class="tl-card">
-                            <span class="tl-year">2023</span>
-                            <p class="tl-text" data-i18n="tl.2.text">Communication &amp; Multimedia Design</p>
-                            <span class="tl-org">@AUAS</span>
-                        </div>
-                    </div>
-
-                    <div class="tl-item tl-left">
-                        <div class="tl-card">
-                            <span class="tl-year">2025</span>
-                            <p class="tl-text" data-i18n="tl.3.text">First UX/UI Internship</p>
-                            <span class="tl-org">@Ecocharting</span>
-                        </div>
-                        <div class="tl-node"></div>
-                    </div>
-
-                    <div class="tl-item tl-right">
-                        <div class="tl-node"></div>
-                        <div class="tl-card">
-                            <span class="tl-year">2025</span>
-                            <p class="tl-text" data-i18n="tl.4.text">Founded a Software Company</p>
-                            <span class="tl-org">Day-to-Day</span>
-                        </div>
-                    </div>
-
-                    <div class="tl-item tl-left">
-                        <div class="tl-card">
-                            <span class="tl-year">2025</span>
-                            <p class="tl-text" data-i18n="tl.5.text">Junior Software Developer Certification</p>
-                            <span class="tl-org">Amazon</span>
-                        </div>
-                        <div class="tl-node"></div>
-                    </div>
-
-                    <div class="tl-item tl-right">
-                        <div class="tl-node"></div>
-                        <div class="tl-card">
-                            <span class="tl-year">2025</span>
-                            <p class="tl-text" data-i18n="tl.6.text">Teaching Assistant — Front-end Development</p>
-                            <span class="tl-org">@AUAS</span>
-                        </div>
-                    </div>
-
-                    <div class="tl-item tl-left">
-                        <div class="tl-card">
-                            <span class="tl-year">2025</span>
-                            <p class="tl-text" data-i18n="tl.7.text">Ethical Hacking with Open Source Tools</p>
-                            <span class="tl-org">IBM Specialization</span>
-                        </div>
-                        <div class="tl-node"></div>
-                    </div>
-
-                    <div class="tl-item tl-right">
-                        <div class="tl-node"></div>
-                        <div class="tl-card">
-                            <span class="tl-year">2025</span>
-                            <p class="tl-text" data-i18n="tl.8.text">Minor Business Law</p>
-                            <span class="tl-org">@AUAS</span>
-                        </div>
-                    </div>
-
-                    <div class="tl-item tl-left">
-                        <div class="tl-node"></div>
-                        <div class="tl-card">
-                            <span class="tl-year">2026</span>
-                            <p class="tl-text" data-i18n="tl.9.text">Minor Web Design & Development</p>
-                            <span class="tl-org">@AUAS</span>
-                        </div>
-                    </div>
-
-                    <div class="tl-item tl-right tl-upcoming">
-                        <div class="tl-card">
-                            <span class="tl-year">2026</span>
-                            <p class="tl-text" data-i18n="tl.10.text">Front-end Internship</p>
-                            <span class="tl-org">@Build in Amsterdam</span>
-                        </div>
-                        <div class="tl-node"></div>
-                    </div>
-                </div>
-            </div>
+        <!-- What the computer shows once you are inside -->
+        <section class="listing" id="work" aria-labelledby="work-title">
+          <h2 class="prompt" id="work-title"><b>~ $</b> ls ~/desk <span class="visually-hidden">(work)</span></h2>
+          <ol>
+            <li><a href="#visdeurbel"><span class="mask"><span>Visdeurbel</span></span><small>A month of fish, visualised</small></a></li>
+            <li><a href="#hackathon"><span class="mask"><span>NEBULA-Xplorer</span></span><small>Second place, space hackathon</small></a></li>
+            <li><a href="#office"><span class="mask"><span>The Agentic Office</span></span><small>A workplace for AI agents</small></a></li>
+          </ol>
+          <p class="prompt"><b>~ $</b> <i class="cursor"></i></p>
         </section>
-
-        <!-- CERTIFICATIONS -->
-        <section id="Licenses">
-            <div id="cert-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="cert-viewer">
-                    <div class="cert-viewer-img">
-                        <img id="cert-main-img" src="" alt="" loading="lazy">
-                    </div>
-                    <div class="cert-viewer-info">
-                        <span class="cert-big-num" id="cert-big-num">01</span>
-                        <div class="cert-viewer-text">
-                            <span class="cert-org-tag" id="cert-org-tag"></span>
-                            <h3 class="cert-main-title" id="cert-main-title"></h3>
-                        </div>
-                        <a class="cert-open-btn" id="cert-open-btn" href="#" target="_blank" rel="noopener" data-i18n="cert.cta">View Certificate ↗</a>
-                        <div class="cert-nav">
-                            <button class="cert-arrow-left" data-i18n-attr="aria-label:cert.prev" aria-label="Previous">&#8592;</button>
-                            <div class="cert-dots"></div>
-                            <button class="cert-arrow-right" data-i18n-attr="aria-label:cert.next" aria-label="Next">&#8594;</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3D GLOBE -->
-        <section id="globe">
-            <div id="globe-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="globe-inner">
-                    <div class="globe-text">
-                        <span class="globe-eyebrow" data-i18n="globe.eyebrow">Where I'm at</span>
-                        <h2 data-i18n-html="globe.title">Based in <em>Amsterdam</em><br>open to the world</h2>
-                        <p data-i18n="globe.desc">Available for part-time jobs and freelance work — remote or on-site. This little wireframe globe is a nod to the 3D globe I built for a hackathon with Three.js.</p>
-                        <div class="globe-meta">
-                            <span class="globe-pin">📍 <span data-i18n="globe.location">Amsterdam, NL</span></span>
-                            <a href="#contact" class="globe-cta" data-i18n="globe.cta" data-cursor="hi" data-cursor-nl="hoi">Let's talk →</a>
-                        </div>
-                    </div>
-                    <div class="globe-canvas-wrap">
-                        <canvas id="globe-canvas" aria-label="Interactive 3D globe" role="img" data-cursor="drag" data-cursor-nl="sleep"></canvas>
-                        <span class="globe-hint" data-i18n="globe.hint">drag to spin</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TERMINAL TEASER -->
-        <section id="terminal-cta">
-            <div id="terminal-cta-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="tcta-inner">
-                    <div class="tcta-text">
-                        <span class="tcta-eyebrow" data-i18n="tcta.eyebrow">Interactive · easter eggs inside</span>
-                        <h2 data-i18n-html="tcta.title">Get to know me <em>through the terminal</em></h2>
-                        <p data-i18n-html="tcta.desc">Prefer typing over scrolling? Open the interactive terminal and explore my skills, projects and contact details by running commands. Start with <code>help</code>.</p>
-                        <a href="terminal.html" class="tcta-btn" data-i18n="tcta.btn">Launch terminal →</a>
-                    </div>
-                    <div class="tcta-window" aria-hidden="true" data-cursor="open" data-cursor-nl="open">
-                        <div class="tcta-bar">
-                            <span class="tcta-dot"></span>
-                            <span class="tcta-dot"></span>
-                            <span class="tcta-dot"></span>
-                        </div>
-                        <pre class="tcta-screen"><span class="tcta-prompt">mitchell@portfolio:~$</span> whoami
-Mitchell Scholte — Full-Stack Developer
-<span class="tcta-prompt">mitchell@portfolio:~$</span> help<span class="tcta-cur">█</span></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BLOG TEASER -->
-        <section id="blog-teaser">
-            <div id="blog-teaser-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="tcta-inner">
-                    <div class="tcta-text">
-                        <span class="tcta-eyebrow" data-i18n="blog.teaser.eyebrow">🚧 Under construction</span>
-                        <h2 data-i18n-html="blog.teaser.title">The blog is <em>coming soon</em></h2>
-                        <p data-i18n="blog.teaser.desc">I'm writing up how I build things — WebGL, hackathons, accessibility. Check back soon.</p>
-                        <span class="tcta-btn tcta-btn--disabled" data-i18n="blog.teaser.btn" aria-disabled="true" role="button" tabindex="-1">Coming soon</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact">
-            <div id="contact-corners">
-                <span class="corner top-left"></span>
-                <span class="corner top-right"></span>
-                <span class="corner bottom-left"></span>
-                <span class="corner bottom-right"></span>
-                <div class="contact-container">
-                    <h2 data-i18n="contact.title">Let's Work Together</h2>
-                    <p class="contact-sub" data-i18n="contact.subtitle">Available for part-time job and freelance projects.</p>
-                    <form class="contact-form" id="contact-form">
-                        <label for="name" data-i18n="form.name">Name</label>
-                        <input type="text" name="name" id="name" placeholder="Your name" data-i18n-attr="placeholder:form.placeholder.name" required>
-                        <label for="email" data-i18n="form.email">Email</label>
-                        <input type="email" name="email" id="email" placeholder="your@email.com" required>
-                        <label for="message" data-i18n="form.message">Message</label>
-                        <textarea name="message" id="message" rows="5" placeholder="Tell me about your project..." data-i18n-attr="placeholder:form.placeholder.message" required></textarea>
-                        <div class="g-recaptcha" data-sitekey="6LcDRrQrAAAAAFSsSydhgPvsaQ0w3uLOM-DPjdZJ"></div>
-                        <button type="submit" data-i18n="form.submit" data-cursor="send" data-cursor-nl="stuur">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <div id="project-float-images"></div>
-    </main>
-
-    <!-- FOOTER — fixed dark mode support -->
-    <footer class="site-footer">
-        <div class="footer-content">
-            <div class="footer-logo">
-                <img src="img/logo.png" alt="Logo">
-                <span>Mitchell Scholte</span>
-            </div>
-            <nav class="footer-nav">
-                <a href="#hero" data-i18n="nav.home">Home</a>
-                <a href="#projects" data-i18n="nav.projects">Projects</a>
-                <a href="#Features" data-i18n="nav.skills">Skills</a>
-                <a href="#Timeline" data-i18n="nav.timeline">Timeline</a>
-                <a href="#contact" data-i18n="nav.contact">Contact</a>
-                <a href="#blog-teaser" data-i18n="nav.blog">Blog</a>
-                <a href="terminal.html" data-i18n="nav.terminal">Terminal</a>
-            </nav>
-            <div class="footer-social">
-                <a href="https://github.com/MitchellKevin" target="_blank" aria-label="GitHub">
-                    <img src="img/icons/github.png" alt="GitHub">
-                </a>
-                <a href="https://www.linkedin.com/in/mitchell-scholte-a10652238/" target="_blank" aria-label="LinkedIn">
-                    <img src="img/icons/linkedin.png" alt="LinkedIn">
-                </a>
-            </div>
-        </div>
-        <div class="footer-bottom" data-i18n="footer.copyright">
-            &copy; 2025 Mitchell Scholte. All rights reserved.
-        </div>
-    </footer>
-
-    <div id="notification" style="display:none;"></div>
-    <div id="a11y-announce" aria-live="polite" aria-atomic="true" class="sr-only"></div>
-
-    <!-- ACCESSIBILITY PANEL -->
-    <button id="a11y-toggle" type="button" data-i18n-attr="aria-label:a11y.open" aria-label="Open accessibility settings" aria-controls="a11y-panel" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="4" r="2"/>
-            <path d="M19 13H5"/>
-            <path d="M12 6v6"/>
-            <path d="M9 21l3-9 3 9"/>
-        </svg>
-    </button>
-    <div id="a11y-panel" role="dialog" aria-modal="true" aria-labelledby="a11y-title" aria-hidden="true">
-        <div class="a11y-panel-inner">
-            <div class="a11y-panel-header">
-                <h3 id="a11y-title" data-i18n="a11y.title">Accessibility</h3>
-                <button id="a11y-close" type="button" data-i18n-attr="aria-label:a11y.close" aria-label="Close accessibility settings">&times;</button>
-            </div>
-            <div class="a11y-options">
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.reduceMotion">Reduce motion</strong>
-                        <small data-i18n="a11y.reduceMotion.desc">Disables parallax, tilt, and reveal animations</small>
-                    </span>
-                    <input type="checkbox" id="a11y-reduce-motion">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.highContrast">High contrast</strong>
-                        <small data-i18n="a11y.highContrast.desc">Stronger borders and text contrast</small>
-                    </span>
-                    <input type="checkbox" id="a11y-high-contrast">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.largeText">Larger text</strong>
-                        <small data-i18n="a11y.largeText.desc">Increases base font size by 15%</small>
-                    </span>
-                    <input type="checkbox" id="a11y-large-text">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.noCursor">Disable custom cursor</strong>
-                        <small data-i18n="a11y.noCursor.desc">Use the system cursor instead</small>
-                    </span>
-                    <input type="checkbox" id="a11y-no-cursor">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.underlineLinks">Underline links</strong>
-                        <small data-i18n="a11y.underlineLinks.desc">Always show link underlines</small>
-                    </span>
-                    <input type="checkbox" id="a11y-underline-links">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.dyslexiaFont">Dyslexia-friendly font</strong>
-                        <small data-i18n="a11y.dyslexiaFont.desc">Switch to Atkinson Hyperlegible for easier reading</small>
-                    </span>
-                    <input type="checkbox" id="a11y-dyslexia-font">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.spacing">Wider spacing</strong>
-                        <small data-i18n="a11y.spacing.desc">Increase line height and letter spacing</small>
-                    </span>
-                    <input type="checkbox" id="a11y-spacing">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.grayscale">Reduce color</strong>
-                        <small data-i18n="a11y.grayscale.desc">Desaturate the page (helpful for migraines)</small>
-                    </span>
-                    <input type="checkbox" id="a11y-grayscale">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.strongFocus">Strong focus indicator</strong>
-                        <small data-i18n="a11y.strongFocus.desc">Larger, high-contrast focus outlines</small>
-                    </span>
-                    <input type="checkbox" id="a11y-strong-focus">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.highlightLinks">Highlight links</strong>
-                        <small data-i18n="a11y.highlightLinks.desc">Yellow background behind every link</small>
-                    </span>
-                    <input type="checkbox" id="a11y-highlight-links">
-                    <span class="a11y-switch"></span>
-                </label>
-                <label class="a11y-option">
-                    <span class="a11y-option-text">
-                        <strong data-i18n="a11y.pauseAnim">Pause animations</strong>
-                        <small data-i18n="a11y.pauseAnim.desc">Stop all looping animations (twinkles, carousels)</small>
-                    </span>
-                    <input type="checkbox" id="a11y-pause-anim">
-                    <span class="a11y-switch"></span>
-                </label>
-            </div>
-            <button id="a11y-reset" type="button" data-i18n="a11y.reset">Reset to defaults</button>
-        </div>
+      </div>
     </div>
 
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-    <script>
-        (function(){
-            emailjs.init('f7G-WWInszKCe-eFH');
-        })();
-    </script>
-    <script src="emailjs-contact.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="i18n.js"></script>
-    <script src="script.js"></script>
-    <script src="project-carousel.js"></script>
-    <script src="cinematic.js"></script>
-    <script src="effects.js"></script>
-    <script src="globe.js"></script>
+    <article class="case case--visdeurbel" id="visdeurbel" style="--fit: 11.85vw">
+      <header class="case__head">
+        <p class="prompt"><b>~ $</b> open visdeurbel</p>
+        <h3 class="case__title"><span class="mask"><span>Visdeurbel</span></span></h3>
+      </header>
+      <div class="case__stage" data-object="visdeurbel"><img src="/images/object-visdeurbel.webp" alt="A fishbowl with three coloured fish" loading="lazy"></div>
+      <div class="case__text">
+        <p class="case__lead">In Utrecht you can ring a doorbell for a fish. In one month it rang 266,778 times, from 159 countries.</p>
+        <p>The Visdeurbel is an underwater camera at a lock. See a fish waiting? Ring the bell, and the lock keeper knows it is time to open. With a team of four we turned a month of that into one long scroll for Studio MOAN.</p>
+        <p>I built five of the chapters: the facts, the aquarium, the sonar, the cloud of languages and the bubbles. The raw log was 288 MB, so a script squeezes it down to about 40 KB before your browser sees it.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>June 2026</dd></div>
+          <div><dt>For</dt><dd>Studio MOAN, Utrecht</dd></div>
+          <div><dt>Team</dt><dd>Four CMD students</dd></div>
+          <div><dt>Built with</dt><dd>React, D3, GSAP, Python</dd></div>
+        </dl>
+        <p class="case__links">
+          <a href="https://vis-b05f.onrender.com" target="_blank" rel="noopener">See it live</a>
+          <a href="https://github.com/MitchellKevin/vis" target="_blank" rel="noopener">Code</a>
+        </p>
+        <div class="windows">
+          <figure class="window">
+            <div class="window__bar"><span>aquarium</span></div>
+            <video src="/media/aquarium.mp4" poster="/media/aquarium.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="An aquarium full of fish, each one standing for a share of the sightings"></video>
+            <figcaption>49,736 sightings in one tank. Click it and the fish scatter.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>languages</span></div>
+            <img src="/media/languages.webp" width="1280" height="800" loading="lazy" alt="A cloud of words for fish in many languages, the biggest are Fish, Ryba and Fisch">
+            <figcaption>The word for fish, in the languages of the people who rang.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>sonar</span></div>
+            <img src="/media/radar.webp" width="1280" height="800" loading="lazy" alt="A round sonar screen with the outlines of twelve fish species">
+            <figcaption>A sonar that lights up one species at a time.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>bubbles</span></div>
+            <img src="/media/bubbles.webp" width="1280" height="800" loading="lazy" alt="Bubbles with a fish inside, the purple catfish bubble is by far the biggest">
+            <figcaption>By weight, a handful of catfish beats everyone.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="case case--hackathon" id="hackathon" style="--fit: 11.6vw">
+      <header class="case__head">
+        <p class="prompt"><b>~ $</b> open nebula-xplorer</p>
+        <h3 class="case__title"><span class="mask"><span>NEBULA-</span></span> <span class="mask"><span>Xplorer</span></span></h3>
+      </header>
+      <div class="case__stage" data-object="hackathon"><img src="/images/object-hackathon.webp" alt="A globe with a small satellite in orbit around it" loading="lazy"></div>
+      <div class="case__text">
+        <p class="case__lead">A website for a space telescope, made at a hackathon. It came second.</p>
+        <p>SRON, the Dutch institute for space research, is working on NEBULA-Xplorer: an X-ray telescope small enough to share a rocket. Somebody still had to explain it to people who are not astronomers.</p>
+        <p>I made the turning Earth you land on, and the 3D satellite you can spin around. Click a part and it tells you what it does.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>March 2026</dd></div>
+          <div><dt>For</dt><dd>SRON</dd></div>
+          <div><dt>Result</dt><dd>Second place</dd></div>
+          <div><dt>Built with</dt><dd>JavaScript, three.js</dd></div>
+        </dl>
+        <p class="case__links">
+          <a href="https://mitchellkevin.github.io/Space/" target="_blank" rel="noopener">See it live</a>
+          <a href="https://github.com/MitchellKevin/Space" target="_blank" rel="noopener">Code</a>
+        </p>
+        <div class="windows">
+          <figure class="window">
+            <div class="window__bar"><span>earth</span></div>
+            <video src="/media/earth.mp4" poster="/media/earth.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="The NEBULA-Xplorer website, with a slowly turning Earth"></video>
+            <figcaption>You start in orbit. The Earth turns while you read.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>spacecraft</span></div>
+            <video src="/media/satellite.mp4" poster="/media/satellite.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="A 3D satellite with green solar panels, turning around"></video>
+            <figcaption>Drag it, spin it, click the dots.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="case case--office" id="office" style="--fit: 10.4vw">
+      <header class="case__head">
+        <p class="prompt"><b>~ $</b> open the-agentic-office</p>
+        <h3 class="case__title"><span class="mask"><span>The Agentic</span></span> <span class="mask"><span>Office</span></span></h3>
+      </header>
+      <div class="case__stage" data-object="office"><img src="/images/object-office.webp" alt="A small orange robot with a dot-matrix face, waving" loading="lazy"></div>
+      <div class="case__text">
+        <p class="case__lead">My AI agents kept scrolling past in a terminal. So I built them an office.</p>
+        <p>Every Claude Code session becomes a robot at a desk. You can see who is typing, who is done and who needs you, because that one stands up and waves. Every project is a building, every department a floor, and robots take the glass lift to hand over their work.</p>
+        <p>It runs on your own computer and sends nothing out. There is not a single package in it. I even wrote the 3D engine myself, in 659 lines.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>November 2026</dd></div>
+          <div><dt>For</dt><dd>Anyone with too many agents</dd></div>
+          <div><dt>Price</dt><dd>Free, with the code open to read</dd></div>
+          <div><dt>Built with</dt><dd>Node, plain WebGL</dd></div>
+        </dl>
+        <p class="case__links">
+          <a href="https://the-agentic-office.com" target="_blank" rel="noopener">See it live</a>
+          <a href="https://github.com/MitchellKevin/the-agentic-office" target="_blank" rel="noopener">Code</a>
+        </p>
+        <div class="windows">
+          <figure class="window">
+            <div class="window__bar"><span>city</span></div>
+            <video src="/media/office-city.mp4" poster="/media/office-city.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A 3D city with a glass office building, each floor labelled with a department"></video>
+            <figcaption>One building per project, in a city with its own traffic.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>robot</span></div>
+            <video src="/media/office-robot.mp4" poster="/media/office-robot.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="A blue robot typing at a desk"></video>
+            <figcaption>Hard at work. The eyes show how it is going.</figcaption>
+          </figure>
+          <figure class="window">
+            <div class="window__bar"><span>night</span></div>
+            <video src="/media/office-night.mp4" poster="/media/office-night.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="The same office at night, with robots working behind lit windows"></video>
+            <figcaption>Day and night follow your clock.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- And back out of the computer. The view shrinks into .out__frame. -->
+    <div class="out">
+      <section class="out__view" id="about" aria-labelledby="about-title">
+        <div class="out__frame" role="img" aria-label="Mitchell turned around on his chair, waving at you"></div>
+        <div class="out__text">
+          <h2 id="about-title"><span class="mask"><span>Oh hi,</span></span> <span class="mask"><span>I’m</span></span> <span class="mask"><span>Mitchell</span></span></h2>
+          <p class="out__lead">I study Communication and Multimedia Design in Amsterdam. I came from Technical Computer Science, so I like to design a thing and then build it too.</p>
+          <p>I also run two companies, and I was a teaching assistant for front-end.</p>
+        </div>
+        <div class="out__cover" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- Two halves that slide together like doors -->
+    <section class="firms" id="studio" aria-labelledby="firms-title">
+      <h2 id="firms-title">I also run two companies. One builds websites, the other checks if they are safe.</h2>
+      <div class="firms__pair">
+        <article class="firm firm--misc">
+          <h3 class="case__title">
+            <span class="mask"><span>MISC <svg viewBox="184 158 193 143" aria-hidden="true"><path d="M186 163q0-3 3-3h7l70 49-18 15q-17 14-17 34v41l-45-29zM242 299v-38q0-17 14-28l67-56q20-17 42-17h6v45q-13 1-25 11l-86 73q-10 9-18 10z" /><circle cx="351" cy="263" r="23.6" /></svg></span></span>
+            <span class="mask"><span>Studio</span></span>
+          </h3>
+          <p class="case__lead">Every pixel matters. I design a website, build it and check its security.</p>
+          <p>There is one person from the first sketch to the launch, so nothing gets lost on the way. That person is me.</p>
+          <p class="case__links"><a href="https://miscstudio.nl" target="_blank" rel="noopener">Visit the studio</a></p>
+          <figure class="window">
+            <div class="window__bar"><span>miscstudio.nl</span></div>
+            <video src="/media/misc-studio.mp4" poster="/media/misc-studio.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="The MISC Studio homepage, with a logo made of blue dots that move away from the mouse"></video>
+            <figcaption>The logo is made of dots. Poke it with your mouse.</figcaption>
+          </figure>
+        </article>
+        <article class="firm firm--day">
+          <h3 class="case__title">
+            <span class="mask"><span>Day-to-</span></span>
+            <span class="mask"><span>Day <svg viewBox="28 0 340 401" aria-hidden="true"><path class="shield" d="M198 1Q125 53 39 62 30 140 43 200 70 325 198 400 330 325 354 200 367 140 359 62 270 53 198 1z" /><g class="lines"><path d="M173 110 90 185l60 62M212 97v109l-10 14v110M172 202v128M266 153v10l27 25-49 42v23" /><circle cx="212" cy="77" r="19.5" /><circle cx="172" cy="182" r="15" /><circle cx="266" cy="131" r="18" /><circle cx="242" cy="271" r="18" /></g></svg></span></span>
+          </h3>
+          <p class="case__lead">It finds the leaks in a website before somebody else does.</p>
+          <p>It runs 45 checks on security and EU rules, watches if a site is online, and explains it all in a report without jargon.</p>
+          <p class="case__links"><a href="https://day-to-day.nl" target="_blank" rel="noopener">See how it works</a></p>
+          <figure class="window">
+            <div class="window__bar"><span>day-to-day.nl</span></div>
+            <video src="/media/day-to-day.mp4" poster="/media/day-to-day.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="A landscape of lines at night. Peaks turn red and yellow, then sink back to a flat green plain"></video>
+            <figcaption>A website as a landscape. Whatever sticks out gets found.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="years" aria-labelledby="years-title">
+      <h2 id="years-title">How I got to this desk</h2>
+      <ol>
+        <li class="year">
+          <h3>2021</h3>
+          <ul>
+            <li><b>Technical Computer Science</b> <span>Hogeschool van Amsterdam</span></li>
+          </ul>
+        </li>
+        <li class="year">
+          <h3>2023</h3>
+          <ul>
+            <li><b>Communication and Multimedia Design</b> <span>Hogeschool van Amsterdam</span></li>
+          </ul>
+        </li>
+        <li class="year">
+          <h3>2025</h3>
+          <ul>
+            <li><b>UX/UI internship</b> <span>Ecocharting</span></li>
+            <li><b>Started a software company</b> <span>Day-to-Day</span></li>
+            <li><b>Teaching assistant, front-end</b> <span>Hogeschool van Amsterdam</span></li>
+            <li><b>Junior Software Developer</b> <span>Amazon, certificate</span></li>
+            <li><b>Ethical Hacking with Open Source Tools</b> <span>IBM, certificate</span></li>
+            <li><b>Minor Business Law</b> <span>Hogeschool van Amsterdam</span></li>
+          </ul>
+        </li>
+        <li class="year">
+          <h3>2026</h3>
+          <ul>
+            <li><b>Minor Web Design and Development</b> <span>Hogeschool van Amsterdam</span></li>
+            <li><b>Second place, space hackathon</b> <span>SRON</span></li>
+            <li><b>The Visdeurbel, visualised</b> <span>Studio MOAN</span></li>
+            <li><b>The Agentic Office</b> <span>My own</span></li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2 class="contact__title">
+      <span>Say</span>
+      <svg class="face" viewBox="0 0 200 200" aria-hidden="true"><use href="#face" /></svg>
+      <span>hi</span>
+    </h2>
+    <p class="contact__links">
+      <a href="https://www.linkedin.com/in/mitchell-scholte-a10652238/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/MitchellKevin" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Back to my desk</a>
+    </p>
+  </footer>
 </body>
 </html>
